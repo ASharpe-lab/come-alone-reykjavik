@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Compiled output of presentation/main.ts:
+    "public/presentation/main.js",
   ]),
 ]);
 

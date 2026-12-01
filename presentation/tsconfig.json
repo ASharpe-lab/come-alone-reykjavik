@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "none",
+    "lib": ["dom", "dom.iterable", "ES2020"],
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "../public/presentation",
+    "rootDir": "."
+  },
+  "include": ["main.ts"]
+}

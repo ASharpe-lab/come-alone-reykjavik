@@ -1,7 +1,7 @@
 /**
  * KOMA presentation — slide engine and interactive widgets.
- * Source: presentation/main.ts → compiled to public/presentation/main.js
- * Build: npm run presentation:build
+ * Source: src/main.ts → compiled to main.js
+ * Build: npm run build
  *
  * This is a classic script (no import/export), so index.html also works
  * when opened straight from the disk with a double-click.
@@ -32,6 +32,9 @@ const SECTIONS: readonly Section[] = [
 ];
 
 const STORAGE_PREFIX = "koma-presentation:";
+
+/** The deployed app (issue #29). The QR code uses it unless another URL is typed on the slide. */
+const LIVE_URL = "https://come-alone-reykjavik.vercel.app/";
 
 /* ---------- small helpers ---------- */
 
@@ -353,7 +356,7 @@ const qr = (() => {
   }
 
   const fromQuery = validUrl(new URLSearchParams(window.location.search).get("url") ?? "");
-  const saved = fromQuery ?? validUrl(store.get("live-url") ?? "");
+  const saved = fromQuery ?? validUrl(store.get("live-url") ?? "") ?? LIVE_URL;
   if (saved) {
     input.value = saved;
     store.set("live-url", saved);

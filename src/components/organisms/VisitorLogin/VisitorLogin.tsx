@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Bebas_Neue, Permanent_Marker, Space_Grotesk } from "next/font/google";
 import Popup from "@/components/Popup/Popup";
 import styles from "@/components/Popup/FormPopup.module.css";
 import { addEventToGoing, keepGuestEventPreferences } from "@/lib/visitorEventPreferences";
-import { getDemoSession, setDemoSession, subscribeToDemoSession, type AccountRole } from "./demoSession";
+import { authenticateDemoAccount, demoLoginEmail, demoLoginPassword, DemoCredentialsError, registerDemoAccount, usePresetDemoCredentials } from "./demoCredentials";
+import { setDemoSession, type AccountRole } from "./demoSession";
 import type { GoingLoginEvent } from "./GoingLoginProvider";
 
 const headingFont = Bebas_Neue({
@@ -29,18 +29,6 @@ const textFont = Space_Grotesk({
   variable: "--font-popup-text",
 });
 
-const demoEmail = "you@example.com";
-const demoPassword = "koma-demo";
-
-function matchesDemoLogin(details: FormData) {
-  const email = details.get("email");
-  return (
-    typeof email === "string" &&
-    email.trim().toLowerCase() === demoEmail &&
-    details.get("password") === demoPassword
-  );
-}
-
 type VisitorLoginProps = {
   triggerClassName?: string;
   organizerTrigger?: { className: string; label: ReactNode };
@@ -52,15 +40,13 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const submitting = useRef(false);
   const [role, setRole] = useState<AccountRole>("visitor");
   const [isSigningUp, setIsSigningUp] = useState(false);
-  const [loginError, setLoginError] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [loginError, setLoginError] = useState("");
   const [goingError, setGoingError] = useState("");
-  const visitorSignedIn = useSyncExternalStore(
-    subscribeToDemoSession,
-    () => Boolean(getDemoSession("visitor")),
-    () => false,
-  );
+  const presetLogin = usePresetDemoCredentials(role);
   const dialogId = useId();
   const headingId = `${dialogId}-heading`;
   const hintId = `${dialogId}-hint`;
@@ -78,40 +64,62 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
   function openLogin(event: MouseEvent<HTMLButtonElement>, nextRole: AccountRole) {
     event.currentTarget.focus({ preventScroll: true });
     setRole(nextRole);
-    setLoginError(false);
+    setLoginError("");
     setIsSigningUp(false);
     const dialog = dialogRef.current;
     dialog?.showModal();
     dialog?.querySelector("input")?.focus({ preventScroll: true });
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current) return;
+
+    const dialog = dialogRef.current;
     const details = new FormData(event.currentTarget);
-    if (!isSigningUp && !matchesDemoLogin(details)) {
-      setLoginError(true);
-      return;
-    }
-
     const email = String(details.get("email") ?? "").trim();
+    const password = String(details.get("password") ?? "");
     const username = String(details.get("username") ?? "").trim();
-    const profile = isSigningUp
-      ? { username: username || email.split("@")[0], email }
-      : null;
+    const newProfile = { username: username || email.split("@")[0], email };
+    submitting.current = true;
+    setIsSubmitting(true);
+    setLoginError("");
 
-    if (goingEvent) {
-      try {
-        addEventToGoing(goingEvent.id, profile?.email);
-      } catch {
-        setGoingError("Unable to add this event to Going in this browser.");
+    try {
+      if (isSigningUp) await registerDemoAccount(role, newProfile, password);
+      const session = isSigningUp ? { profile: newProfile } : await authenticateDemoAccount(role, email, password);
+      if (!dialog?.open) return;
+      if (!session) {
+        setLoginError("The email or password is incorrect.");
         return;
       }
-    }
 
-    if (!isOrganizer && profile) keepGuestEventPreferences(profile.email);
-    setDemoSession(role, { profile });
-    dialogRef.current?.close();
-    router.push(isOrganizer ? "/organizer/events" : "/account");
+      if (goingEvent) {
+        try {
+          addEventToGoing(goingEvent.id, session.profile?.email);
+        } catch {
+          if (isSigningUp) {
+            setIsSigningUp(false);
+            setGoingError("Your account was created. Log in to try adding this event again.");
+          } else {
+            setGoingError("Unable to add this event to Going in this browser.");
+          }
+          return;
+        }
+      }
+
+      if (isSigningUp && !isOrganizer) keepGuestEventPreferences(newProfile.email);
+      dialog.close();
+      setDemoSession(role, session);
+      router.push(isOrganizer ? "/organizer/events" : "/account");
+    } catch (error) {
+      if (dialog?.open) {
+        setLoginError(error instanceof DemoCredentialsError ? error.message : "This browser couldn’t complete sign-in. Please try again.");
+      }
+    } finally {
+      submitting.current = false;
+      setIsSubmitting(false);
+    }
   }
 
   const loginTitle = isOrganizer ? "Organizer login" : "Log in to KOMA";
@@ -120,25 +128,25 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
 
   return (
     <>
-      {triggerClassName && (visitorSignedIn ? (
-        <Link className={triggerClassName} href="/account">My account</Link>
-      ) : (
+      {triggerClassName && (
         <button
           className={triggerClassName}
           type="button"
           aria-haspopup="dialog"
           aria-controls={dialogId}
+          disabled={isSubmitting}
           onClick={(event) => openLogin(event, "visitor")}
         >
           Log in
         </button>
-      ))}
+      )}
       {organizerTrigger && (
         <button
           className={organizerTrigger.className}
           type="button"
           aria-haspopup="dialog"
           aria-controls={dialogId}
+          disabled={isSubmitting}
           onClick={(event) => openLogin(event, "organizer")}
         >
           {organizerTrigger.label}
@@ -158,7 +166,7 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
             return;
           }
           event.currentTarget.querySelector("form")?.reset();
-          setLoginError(false);
+          setLoginError("");
           setIsSigningUp(false);
         }}
       >
@@ -178,7 +186,9 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
           )}
           {!isSigningUp && (
             <p className={styles.hint} id={hintId}>
-              Try the {role} demo with <strong>{demoEmail}</strong> and password <strong>{demoPassword}</strong>.
+              {presetLogin
+                ? <>Try the {role} demo with <strong>{demoLoginEmail}</strong> and password <strong>{demoLoginPassword}</strong>.</>
+                : "Use the email and password saved in this browser."}
             </p>
           )}
           <form
@@ -187,7 +197,7 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
             method="dialog"
             autoComplete="off"
             onInput={() => {
-              setLoginError(false);
+              setLoginError("");
               setGoingError("");
             }}
             onSubmit={handleSubmit}
@@ -204,7 +214,7 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
                 <input
                   name="email"
                   type="email"
-                  aria-invalid={loginError || undefined}
+                  aria-invalid={Boolean(loginError) || undefined}
                   placeholder="you@example.com"
                   required
                 />
@@ -214,35 +224,30 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
                 <input
                   name="password"
                   type="password"
-                  aria-invalid={loginError || undefined}
+                  aria-invalid={Boolean(loginError) || undefined}
                   placeholder="Enter your password"
                   required
                 />
               </label>
             </div>
-            {!isSigningUp && (
-              <>
-                <p className={styles.error} role="alert">
-                  {loginError && "Use the demo email address and password shown above."}
-                </p>
-                {!isOrganizer && (
-                  <button className={styles.reset} type="button" disabled>
-                    Forgot password?
-                  </button>
-                )}
-              </>
+            <p className={styles.error} role="alert">{loginError}</p>
+            {!isSigningUp && !isOrganizer && (
+              <button className={styles.reset} type="button" disabled>
+                Forgot password?
+              </button>
             )}
             {goingError && <p className={styles.error} role="alert">{goingError}</p>}
             <button
               className={isSigningUp || isOrganizer ? `${styles.submit} ${styles.signUpSubmit}` : styles.submit}
               type="submit"
+              disabled={isSubmitting}
             >
-              {isSigningUp ? "Create account" : "Log in"}
+              {isSubmitting ? "Please wait…" : isSigningUp ? "Create account" : "Log in"}
             </button>
           </form>
           {isSigningUp && (
             <p className={styles.demoNote} id={hintId}>
-              Use sample details to try sign-up. Your demo session stays in this tab.
+              Use sample details. Demo accounts are saved in this browser.
             </p>
           )}
           <p className={styles.accountPrompt}>
@@ -250,8 +255,9 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
             <button
               className={styles.accountLink}
               type="button"
+              disabled={isSubmitting}
               onClick={() => {
-                setLoginError(false);
+                setLoginError("");
                 setGoingError("");
                 setIsSigningUp(!isSigningUp);
               }}
@@ -262,8 +268,8 @@ export default function VisitorLogin({ triggerClassName, organizerTrigger, going
           {!isOrganizer && !isSigningUp && organizerTrigger && (
             <p className={styles.accountPrompt}>
               Organizing an event?{" "}
-              <button className={styles.accountLink} type="button" onClick={() => {
-                setLoginError(false);
+              <button className={styles.accountLink} type="button" disabled={isSubmitting} onClick={() => {
+                setLoginError("");
                 setRole("organizer");
               }}>
                 Organizer login

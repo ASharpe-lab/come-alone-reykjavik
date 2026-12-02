@@ -2,20 +2,19 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import formStyles from "@/components/Popup/FormPopup.module.css";
-import { saveOrganizationProfile, useOrganizationProfile, type OrganizationProfile } from "../organizationProfile";
+import { saveOrganizationProfile, useOrganizationProfile, type OrganizationProfile } from "@/lib/organizationProfile";
 import styles from "./OrganizationProfile.module.css";
 
 const fields = [
   { name: "name", label: "Organization name", type: "text", autoComplete: "organization", maxLength: 100 },
   { name: "contactName", label: "Contact name", type: "text", autoComplete: "name", maxLength: 100 },
-  { name: "contactEmail", label: "Contact email", type: "email", autoComplete: "email", maxLength: 254 },
   { name: "website", label: "Website", type: "url", autoComplete: "url", maxLength: 300 },
   { name: "location", label: "Location", type: "text", autoComplete: "address-level2", maxLength: 160 },
 ] as const;
 
 export default function OrganizationProfileForm() {
-  const details = useOrganizationProfile();
-  return <ProfileFields key={details.storageKey} {...details} />;
+  const { storageKey, profile, hasSavedProfile } = useOrganizationProfile();
+  return <ProfileFields key={storageKey} storageKey={storageKey} profile={profile} hasSavedProfile={hasSavedProfile} />;
 }
 
 function ProfileFields({ storageKey, profile, hasSavedProfile }: {
@@ -59,7 +58,7 @@ function ProfileFields({ storageKey, profile, hasSavedProfile }: {
       saveOrganizationProfile(storageKey, {
         name,
         contactName: value("contactName"),
-        contactEmail: value("contactEmail"),
+        contactEmail: profile.contactEmail,
         website: value("website"),
         location: value("location"),
         description: value("description"),

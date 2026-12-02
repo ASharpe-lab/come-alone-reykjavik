@@ -9,18 +9,19 @@ import styles from "./EventCard.module.css";
 type EventGoingProps = {
   eventId: string;
   title: string;
-  remove?: boolean;
-  onRemove?: () => void;
+  isFree: boolean;
 };
 
-export default function EventGoing({ eventId, title, remove = false, onRemove }: EventGoingProps) {
+export default function EventGoing({ eventId, title, isFree }: EventGoingProps) {
   const requestLogin = useGoingLogin();
   const { selected, signedIn, changeSelection } = useVisitorEventPreference("going", eventId);
   const added = selected && signedIn;
   const [error, setError] = useState("");
+  const label = added ? "Going" : "Add to Going";
+  const freeLabel = added ? "Going · Free" : "I’m going · Free";
 
   function update(event: MouseEvent<HTMLButtonElement>) {
-    if (!remove && !signedIn) {
+    if (!signedIn) {
       if (!requestLogin) {
         setError("Open the visitor login to add this event to Going.");
         return;
@@ -29,30 +30,20 @@ export default function EventGoing({ eventId, title, remove = false, onRemove }:
       requestLogin({ id: eventId, title });
       return;
     }
-    if (!remove && added) return;
+    if (added) return;
 
     try {
-      changeSelection(!remove);
+      changeSelection(true);
       setError("");
-      if (remove) onRemove?.();
     } catch {
       setError("Unable to update Going in this browser.");
     }
   }
 
-  if (remove) {
-    return (
-      <div className={styles.goingRemove}>
-        <button type="button" aria-label={`Remove ${title} from Going`} onClick={update}>Remove</button>
-        {error && <p className={styles.goingStatus} role="alert">{error}</p>}
-      </div>
-    );
-  }
-
   return (
     <div className={styles.goingAction}>
       <button className={formStyles.submit} type="button" aria-disabled={added || undefined} onClick={update}>
-        {added ? "Going · Free" : "I’m going · Free"}
+        {isFree ? freeLabel : label}
       </button>
       <p className={styles.goingStatus} role="status">{error || (added ? "Added to Going." : "")}</p>
     </div>

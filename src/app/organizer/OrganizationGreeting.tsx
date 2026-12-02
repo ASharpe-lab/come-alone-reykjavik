@@ -1,6 +1,6 @@
 "use client";
 
-import { useOrganizationProfile } from "./organizationProfile";
+import { useOrganizationProfile } from "@/lib/organizationProfile";
 
 export default function OrganizationGreeting({ id }: { id: string }) {
   const { profile } = useOrganizationProfile();

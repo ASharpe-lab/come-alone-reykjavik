@@ -24,7 +24,6 @@
 }
 
 .brand,
-.user,
 .organization {
   display: inline-flex;
   align-items: center;
@@ -53,21 +52,38 @@
 }
 
 .user {
+  display: flex;
   justify-self: end;
   min-width: 0;
   max-width: 100%;
-  font-size: 11px;
-  font-weight: 700;
+  align-items: center;
+  gap: 12px;
 }
 
-.user p,
+.signIn {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.signIn:hover {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
 .organization p,
 .workspace h1 {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.user small,
 .organization small {
   display: block;
   margin-top: 2px;
@@ -75,7 +91,6 @@
   font-weight: 400;
 }
 
-.avatar,
 .organizationMark {
   display: grid;
   width: 38px;
@@ -150,16 +165,9 @@
   background: rgb(243 236 215 / 12%);
 }
 
-.signOut {
-  align-self: flex-start;
-  margin-top: auto;
-  padding: 10px 12px;
-  color: #a9ada7;
-  font-size: 14px;
-}
-
 .sidebar a:focus-visible,
-.header a:focus-visible {
+.header a:focus-visible,
+.signIn:focus-visible {
   outline-color: var(--color-accent);
 }
 
@@ -367,42 +375,67 @@ a.viewAll:hover {
   font-weight: 400;
 }
 
-.attendance {
+.eventActionsTrigger {
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  font: inherit;
   font-weight: 700;
 }
 
-.attendance progress {
-  display: block;
-  width: 80px;
-  height: 4px;
-  margin-top: 5px;
-  appearance: none;
-  background: #ddd9cf;
-  color: #4056d6;
+.eventActionsTrigger:is(:hover, [aria-expanded="true"]):not(:disabled) {
+  background: var(--color-accent);
 }
 
-.attendance progress::-webkit-progress-bar {
-  background: #ddd9cf;
+.eventActionsTrigger:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
-.attendance progress::-webkit-progress-value {
-  background: #4056d6;
+.deleteEvent {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
 }
 
-.attendance progress::-moz-progress-bar {
-  background: #4056d6;
+.deleteEvent:is(:hover, :focus-visible) {
+  background: var(--color-orange);
+}
+
+.eventCardActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.eventFeedback {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.attendance {
+  font-weight: 700;
 }
 
 .status {
   padding: 6px 9px;
   border: 1px solid var(--color-ink);
-  background: #ffe3a0;
   font-size: 9px;
   font-weight: 700;
   text-transform: uppercase;
 }
 
-.published {
+.status[data-upcoming="true"] {
   background: var(--color-accent);
 }
 
@@ -436,16 +469,9 @@ a.viewAll:hover {
   }
 
   .user {
-    gap: 6px;
-  }
-
-  .user small {
-    display: none;
-  }
-
-  .avatar {
-    width: 28px;
-    height: 28px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
   }
 
   .overview {

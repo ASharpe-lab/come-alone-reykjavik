@@ -61,3 +61,17 @@ All AI output must be reviewed and verified by a team member.
 | 2026-11-28 | Visitor Next up card | Codex | Connected the Next up card to the selected event’s details on the website and to Friday night at Mengi in the Figma prototype. | Pending team review. |
 | 2026-11-28 | Organizer overview counts | Codex | Connected the overview metrics to upcoming published events, Going responses, and saves stored in the browser, scoped to the organizer’s events. | Pending team review. |
 | 2026-11-28 | Event search filters | Codex | Connected keyword, category, date, and area filters to featured and organizer-published event cards and reused the create-event categories. | Pending team review. |
+| 2026-12-02 | Visitor account settings | Codex | Added an account settings dialog to the visitor avatar and connected display name and contact email edits to the tab's demo profile. | Pending team review. |
+| 2026-12-02 | Signed-in homepage header | Codex | Added a clickable avatar and profile for active visitor sessions on the homepage and kept the login redirect to the visitor account. | Pending team review. |
+| 2026-12-02 | Organizer homepage profile | Codex | Linked the organizer profile to Organizer Studio and kept the current account selected when returning home with the KOMA logo. | Pending team review. |
+| 2026-12-02 | Organizer header details | Codex | Connected the saved Organization name and contact email to both organizer headers and preserved the existing account identifiers. | Pending team review. |
+| 2026-12-02 | Organizer preview sign-in | Codex | Added organizer login to the signed-out Studio preview so the homepage account header follows the same demo session. | Pending team review. |
+| 2026-12-02 | Log out placement | Codex | Moved the visitor and organizer Log out actions beside the account avatars in their respective headers. | Pending team review. |
+| 2026-12-02 | Organizer event list and deletion | Codex | Connected My events to the organizer’s published listings and added confirmed deletion to event cards and the My events table. | Pending team review. |
+| 2026-12-02 | Organizer overview counters | Codex | Sourced the upcoming count from the displayed published events and computed attendance and saves from visitor responses in the browser. | Pending team review. |
+| 2026-12-02 | Organizer event presets | Codex | Removed preset rows from Organizer Studio and restricted both event lists and metrics to browser-published listings for the organizer. | Pending team review. |
+| 2026-12-02 | Organizer event actions | Codex | Moved the organizer Delete action into a keyboard-accessible three-dot dropdown in event rows and details. | Pending team review. |
+| 2026-12-02 | Organizer account settings | Codex | Moved organizer email editing into the Studio header’s account settings and reused the visitor settings dialog. | Pending team review. |
+| 2026-12-02 | Demo sign-in settings | Codex | Added browser-local email and password changes for both roles while preserving each account’s existing events and preferences. | Pending team review. |
+| 2026-12-02 | Account dropdown | Codex | Placed Account settings and Log out in the avatar dropdown for both roles and shared the menu behavior with organizer event actions. | Pending team review. |
+| 2026-12-02 | Visitor event actions | Codex | Put event details and removal in the visitor three-dot menu and let visitors add saved events to Going regardless of price. | Pending team review. |

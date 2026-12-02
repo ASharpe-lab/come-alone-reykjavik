@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Tinos } from "next/font/google";
 import OrganizationGreeting from "./OrganizationGreeting";
-import OrganizerMetrics from "./OrganizerMetrics";
 import OrganizerProgramme from "./OrganizerProgramme";
 import styles from "./OrganizerStudio.module.css";
 
@@ -14,8 +13,7 @@ export default function OrganizerOverview() {
     <main className={styles.workspace} aria-labelledby="organizer-heading">
       <p className={styles.eyebrow}>Organizer overview</p>
       <OrganizationGreeting id="organizer-heading" />
-      <OrganizerMetrics fontClassName={metricFont.variable} />
-      <OrganizerProgramme linkToEvents />
+      <OrganizerProgramme overview={{ metricsFontClassName: metricFont.variable }} />
     </main>
   );
 }

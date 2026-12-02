@@ -10,9 +10,10 @@ import { usePublishedEvents } from "./usePublishedEvents";
 import styles from "./EventsSection.module.css";
 
 export default function EventResults({ filters }: { filters: EventFilters }) {
-  const { events: published, loading } = usePublishedEvents();
+  const { events: published, loading, deletedDemoEvents } = usePublishedEvents();
   const today = useToday();
-  const events = filterEvents([...published, ...featuredEvents], filters, today);
+  const featured = featuredEvents.filter((event) => !deletedDemoEvents.has(event.id));
+  const events = filterEvents([...published, ...featured], filters, today);
   const hasFilters = Boolean(filters.query || filters.category || filters.when !== "any-date" || filters.where);
   const searching = loading || (filters.when !== "any-date" && !today);
 

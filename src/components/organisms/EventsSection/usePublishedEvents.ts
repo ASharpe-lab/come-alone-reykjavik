@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { readPublishedEvents, subscribeToPublishedEvents, type PublishedEvent } from "@/lib/publishedEvents";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { readDeletedDemoEventsSnapshot, readPublishedEvents, subscribeToPublishedEvents, type PublishedEvent } from "@/lib/publishedEvents";
 
 const noEvents: PublishedEvent[] = [];
 
 export function usePublishedEvents(reloadKey?: string) {
   const [events, setEvents] = useState<PublishedEvent[] | null>(null);
+  const deletedDemoEventsSnapshot = useSyncExternalStore(subscribeToPublishedEvents, readDeletedDemoEventsSnapshot, () => "[]");
+  const deletedDemoEvents = new Set(JSON.parse(deletedDemoEventsSnapshot) as string[]);
 
   useEffect(() => {
     let active = true;
@@ -29,5 +31,5 @@ export function usePublishedEvents(reloadKey?: string) {
     };
   }, [reloadKey]);
 
-  return { events: events ?? noEvents, loading: events === null };
+  return { events: events ?? noEvents, loading: events === null, deletedDemoEvents };
 }

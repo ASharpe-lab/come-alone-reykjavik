@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import formStyles from "@/components/Popup/FormPopup.module.css";
 import Popup from "@/components/Popup/Popup";
@@ -9,7 +8,7 @@ import { eventAreas, eventCategories } from "@/lib/eventClassification";
 import { defaultEventCover, publishEvent } from "@/lib/publishedEvents";
 import styles from "./CreateEventPopup.module.css";
 import studioStyles from "./OrganizerStudio.module.css";
-import { useOrganizerAccountKey } from "./organizationProfile";
+import { useOrganizerAccountKey } from "@/lib/organizationProfile";
 
 const photoTypes = ["image/jpeg", "image/png", "image/webp"];
 const eventTags = ["Beginner-friendly", "Come alone", "Materials included", "Outside", "Quiet event", "Casual"];
@@ -37,7 +36,6 @@ function readPhoto(file: File) {
 }
 
 export default function CreateEventPopup() {
-  const router = useRouter();
   const organizerKey = useOrganizerAccountKey();
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -117,10 +115,7 @@ export default function CreateEventPopup() {
         imageAlt: "",
       });
 
-      if (dialog.current?.open) {
-        dialog.current.close();
-        router.push("/#events");
-      }
+      if (dialog.current?.open) dialog.current.close();
     } catch {
       setError("The event couldn’t be saved in this browser. Please try again.");
     } finally {
@@ -232,7 +227,7 @@ export default function CreateEventPopup() {
               </label>
               {error && <p className={styles.error} role="alert">{error}</p>}
               <button className={formStyles.submit} type="submit" disabled={isSaving}>
-                {isSaving ? "Saving…" : "Add to Events"}
+                {isSaving ? "Publishing…" : "Publish event"}
               </button>
             </form>
           </div>

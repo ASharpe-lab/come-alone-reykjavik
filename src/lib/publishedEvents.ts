@@ -1,4 +1,5 @@
 import type { EventCardData } from "@/components/organisms/EventCard/EventCard";
+import { defaultOrganizerKey } from "@/lib/organizationProfile";
 
 export type PublishedEvent = EventCardData & {
   createdAt: number;
@@ -7,6 +8,7 @@ export type PublishedEvent = EventCardData & {
 
 export const defaultEventCover = "/organizer-event-cover.png";
 const publishedEventsChanged = "koma:published-events-changed";
+const deletedDemoEventPrefix = "koma:deleted-demo-event:";
 
 function openEventsDatabase() {
   return new Promise<IDBDatabase>((resolve, reject) => {
@@ -33,18 +35,58 @@ async function accessEvents<T>(mode: IDBTransactionMode, run: (store: IDBObjectS
 
 export async function publishEvent(event: PublishedEvent & { organizerKey: string }) {
   const key = await accessEvents("readwrite", (store) => store.add(event));
+  notifyPublishedEvents(event.id);
+  return key;
+}
+
+function notifyPublishedEvents(change: string) {
   window.dispatchEvent(new Event(publishedEventsChanged));
   try {
-    window.localStorage.setItem(publishedEventsChanged, event.id);
+    window.localStorage.setItem(publishedEventsChanged, change);
   } catch {
     // The IndexedDB write succeeded even when other tabs cannot be notified.
   }
-  return key;
+}
+
+export function isOrganizerEvent(event: PublishedEvent, organizerKey: string) {
+  return (event.organizerKey ?? defaultOrganizerKey) === organizerKey;
+}
+
+export async function deletePublishedEvent(id: string, organizerKey: string) {
+  let deleted = false;
+  await accessEvents("readwrite", (store) => {
+    const request = store.get(id) as IDBRequest<PublishedEvent | undefined>;
+    request.onsuccess = () => {
+      if (!request.result || !isOrganizerEvent(request.result, organizerKey)) return;
+      store.delete(id);
+      deleted = true;
+    };
+    return request;
+  });
+
+  if (deleted) notifyPublishedEvents(`deleted:${id}`);
+  return deleted;
+}
+
+export function readDeletedDemoEventsSnapshot() {
+  try {
+    const storage = window.localStorage;
+    const ids: string[] = [];
+    for (let index = 0; index < storage.length; index++) {
+      const key = storage.key(index);
+      if (key?.startsWith(deletedDemoEventPrefix)) ids.push(key.slice(deletedDemoEventPrefix.length));
+    }
+    return JSON.stringify(ids.sort());
+  } catch {
+    return "[]";
+  }
 }
 
 export function subscribeToPublishedEvents(listener: () => void) {
   function onStorage(event: StorageEvent) {
-    if (event.key === publishedEventsChanged) listener();
+    if (event.key === null || event.key === publishedEventsChanged || event.key.startsWith(deletedDemoEventPrefix)) {
+      listener();
+    }
   }
 
   window.addEventListener(publishedEventsChanged, listener);

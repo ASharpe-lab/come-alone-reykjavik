@@ -1,35 +1,40 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode, type Ref } from "react";
 import Popup from "@/components/Popup/Popup";
 import EventGoing from "./EventGoing";
 import styles from "./EventCard.module.css";
 
+type EventDetailsData = {
+  id?: string;
+  title: string;
+  image: string;
+  imageAlt?: string;
+  dateLabel: string;
+  category?: string;
+  metadata: { label: string; value: string; icon?: string }[];
+  tags?: string[];
+  price?: string;
+  description?: string;
+};
+
 type EventDetailsProps = {
-  event: {
-    id?: string;
-    title: string;
-    image: string;
-    imageAlt?: string;
-    dateLabel: string;
-    category?: string;
-    metadata: { label: string; value: string; icon?: string }[];
-    tags?: string[];
-    price?: string;
-    description?: string;
-  };
+  event: EventDetailsData;
   triggerClassName?: string;
   triggerLabel?: string;
+  actions?: ReactNode;
   children?: ReactNode;
 };
 
-export default function EventDetails({ event, triggerClassName, triggerLabel, children }: EventDetailsProps) {
+export function openEventDetails(dialog: HTMLDialogElement | null) {
+  dialog?.showModal();
+  dialog?.querySelector("h2")?.focus({ preventScroll: true });
+}
+
+export default function EventDetails({ event, triggerClassName, triggerLabel, actions, children }: EventDetailsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const dialogId = useId();
-  const titleId = `${dialogId}-title`;
-  const isFree = event.price?.trim().toLowerCase() === "free";
 
   return (
     <>
@@ -41,8 +46,7 @@ export default function EventDetails({ event, triggerClassName, triggerLabel, ch
         aria-controls={dialogId}
         onClick={(click) => {
           click.currentTarget.focus({ preventScroll: true });
-          dialogRef.current?.showModal();
-          titleRef.current?.focus({ preventScroll: true });
+          openEventDetails(dialogRef.current);
         }}
       >
         {children ?? (
@@ -52,44 +56,61 @@ export default function EventDetails({ event, triggerClassName, triggerLabel, ch
           </>
         )}
       </button>
-      <Popup
-        className={styles.detailsDialog}
-        closeLabel={`Close details for ${event.title}`}
-        ref={dialogRef}
-        id={dialogId}
-        aria-labelledby={titleId}
-      >
-        <div className={styles.detailsLayout}>
-          <div className={styles.detailsPhoto}>
-            <Image src={event.image} alt={event.imageAlt ?? ""} fill sizes="(max-width: 640px) 100vw, 400px" />
-            {event.category && <p className={styles.detailsCategory}>{event.category}</p>}
-          </div>
-          <div className={styles.detailsContent}>
-            <p className={styles.detailsDate}>{event.dateLabel}</p>
-            <h2 className={styles.detailsTitle} id={titleId} ref={titleRef} tabIndex={-1}>{event.title}</h2>
-            <dl className={styles.detailsMetadata}>
-              {event.metadata.map(({ label, value, icon }) => (
-                <div key={label}>
-                  <dt>
-                    {icon && <Image src={icon} alt="" width={20} height={20} />}
-                    {label}
-                  </dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-            {event.description && <p className={styles.detailsDescription}>{event.description}</p>}
-            {event.tags && event.tags.length > 0 && (
-              <ul className={styles.tags} aria-label="Event tags">
-                {event.tags.map((tag) => <li key={tag}>{tag}</li>)}
-              </ul>
-            )}
-            {isFree && event.id ? (
-              <EventGoing eventId={event.id} title={event.title} />
-            ) : event.price && <p className={styles.detailsPrice}><span>Entry</span> {event.price}</p>}
-          </div>
-        </div>
-      </Popup>
+      <EventDetailsDialog id={dialogId} ref={dialogRef} event={event} actions={actions} />
     </>
+  );
+}
+
+export function EventDetailsDialog({ id, event, actions, allowPaidGoing = false, ref }: {
+  id: string;
+  event: EventDetailsData;
+  actions?: ReactNode;
+  allowPaidGoing?: boolean;
+  ref: Ref<HTMLDialogElement>;
+}) {
+  const titleId = `${id}-title`;
+  const isFree = event.price?.trim().toLowerCase() === "free";
+
+  return (
+    <Popup
+      className={styles.detailsDialog}
+      closeLabel={`Close details for ${event.title}`}
+      ref={ref}
+      id={id}
+      aria-labelledby={titleId}
+    >
+      <div className={styles.detailsLayout}>
+        <div className={styles.detailsPhoto}>
+          <Image src={event.image} alt={event.imageAlt ?? ""} fill sizes="(max-width: 640px) 100vw, 400px" />
+          {event.category && <p className={styles.detailsCategory}>{event.category}</p>}
+        </div>
+        <div className={styles.detailsContent}>
+          <p className={styles.detailsDate}>{event.dateLabel}</p>
+          <h2 className={styles.detailsTitle} id={titleId} tabIndex={-1}>{event.title}</h2>
+          <dl className={styles.detailsMetadata}>
+            {event.metadata.map(({ label, value, icon }) => (
+              <div key={label}>
+                <dt>
+                  {icon && <Image src={icon} alt="" width={20} height={20} />}
+                  {label}
+                </dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {event.description && <p className={styles.detailsDescription}>{event.description}</p>}
+          {event.tags && event.tags.length > 0 && (
+            <ul className={styles.tags} aria-label="Event tags">
+              {event.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
+          )}
+          {event.price && (!isFree || !event.id) && <p className={styles.detailsPrice}><span>Entry</span> {event.price}</p>}
+          {event.id && (isFree || allowPaidGoing) && (
+            <EventGoing eventId={event.id} title={event.title} isFree={isFree} />
+          )}
+          {actions}
+        </div>
+      </div>
+    </Popup>
   );
 }

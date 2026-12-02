@@ -9,10 +9,9 @@ type EventBookmarkProps = {
   eventId: string;
   title: string;
   className: string;
-  onRemove?: () => void;
 };
 
-export default function EventBookmark({ eventId, title, className, onRemove }: EventBookmarkProps) {
+export default function EventBookmark({ eventId, title, className }: EventBookmarkProps) {
   const { selected: saved, changeSelection } = useVisitorEventPreference("saved", eventId);
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
@@ -22,7 +21,6 @@ export default function EventBookmark({ eventId, title, className, onRemove }: E
       const next = changeSelection();
       setFailed(false);
       setMessage(next ? `${title} added to Saved.` : `${title} removed from Saved.`);
-      if (!next) onRemove?.();
     } catch {
       setFailed(true);
       setMessage("Bookmarks couldn’t be saved in this browser.");

@@ -1,6 +1,6 @@
 import { Bebas_Neue, Permanent_Marker, Space_Grotesk } from "next/font/google";
 import Image from "next/image";
-import Link from "next/link";
+import AccountHomeLink from "@/components/organisms/AccountIdentity/AccountHomeLink";
 import Footer from "@/components/organisms/Footer/Footer";
 import OrganizerIdentity from "./OrganizerIdentity";
 import OrganizerSidebar from "./OrganizerSidebar";
@@ -18,10 +18,10 @@ export default function OrganizerLayout({ children }: LayoutProps<"/organizer">)
   return (
     <div className={`${styles.studio} ${display.variable} ${marker.variable} ${text.variable}`}>
       <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="KOMA home">
+        <AccountHomeLink accountRole="organizer" className={styles.brand}>
           <Image src="/koma-mark.svg" alt="" width={53} height={50} />
           KOMA
-        </Link>
+        </AccountHomeLink>
         <p className={styles.studioLabel}>Organizer Studio</p>
         <OrganizerIdentity />
       </header>
@@ -29,7 +29,7 @@ export default function OrganizerLayout({ children }: LayoutProps<"/organizer">)
         <OrganizerSidebar />
         {children}
       </div>
-      <Footer links={footerLinks} showOrganizerLink={false} />
+      <Footer links={footerLinks} showOrganizerLink={false} accountRole="organizer" />
     </div>
   );
 }

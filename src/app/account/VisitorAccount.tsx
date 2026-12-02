@@ -1,32 +1,27 @@
 "use client";
 
-import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import EventBookmark from "@/components/organisms/EventCard/EventBookmark";
+import AccountHomeLink from "@/components/organisms/AccountIdentity/AccountHomeLink";
+import AccountSettings from "@/components/organisms/AccountIdentity/AccountSettings";
 import EventDetails from "@/components/organisms/EventCard/EventDetails";
-import EventGoing from "@/components/organisms/EventCard/EventGoing";
 import eventDetailsData from "@/components/organisms/EventCard/eventDetailsData";
 import { featuredEvents } from "@/components/organisms/EventsSection/featuredEvents";
 import { usePublishedEvents } from "@/components/organisms/EventsSection/usePublishedEvents";
-import { getDemoSession, setDemoSession, subscribeToDemoSession } from "@/components/organisms/VisitorLogin/demoSession";
 import { useToday } from "@/lib/useToday";
 import { useVisitorEventIds } from "@/lib/visitorEventPreferences";
-import { AccountIdentity, sampleProfile } from "../organizer/OrganizerIdentity";
+import { useVisitorProfile } from "@/lib/useVisitorProfile";
 import studioStyles from "../organizer/OrganizerStudio.module.css";
 import VisitorCalendar from "./VisitorCalendar";
+import VisitorEventRow from "./VisitorEventRow";
 import styles from "./VisitorAccount.module.css";
 
 const featuredById = new Map(featuredEvents.map((event) => [event.id, event]));
 const workshopEvent = featuredById.get("clay-cups-and-coffee");
 
-export function VisitorLogout() {
-  return <Link href="/" onClick={() => setDemoSession("visitor", null)}>Log out</Link>;
-}
-
 export default function VisitorAccount() {
-  const session = useSyncExternalStore(subscribeToDemoSession, () => getDemoSession("visitor"), () => null);
-  const profile = session?.profile ?? sampleProfile;
+  const { profile, saveProfile } = useVisitorProfile();
   const givenName = profile.username.trim().split(/\s+/)[0];
   const [selected, select] = useState(0);
   const goingTab = useRef<HTMLButtonElement>(null);
@@ -36,13 +31,13 @@ export default function VisitorAccount() {
   const today = useToday();
   const going = useVisitorEventIds("going");
   const saved = useVisitorEventIds("saved");
-  const { events: publishedEvents } = usePublishedEvents(`${going.snapshot}:${saved.snapshot}`);
+  const { events: publishedEvents, deletedDemoEvents } = usePublishedEvents(`${going.snapshot}:${saved.snapshot}`);
   const publishedById = new Map(publishedEvents.map((event) => [event.id, event]));
 
   function resolveEvents(ids: string[]) {
     return ids.flatMap((eventId) => {
       const event = featuredById.get(eventId) ?? publishedById.get(eventId);
-      return event ? [event] : [];
+      return event && !deletedDemoEvents.has(eventId) ? [event] : [];
     });
   }
 
@@ -75,10 +70,10 @@ export default function VisitorAccount() {
   return (
     <>
       <header className={studioStyles.header}>
-        <Link className={studioStyles.brand} href="/" aria-label="KOMA home">
+        <AccountHomeLink accountRole="visitor" className={studioStyles.brand}>
           <Image src="/koma-mark.svg" alt="" width={53} height={50} />
           KOMA
-        </Link>
+        </AccountHomeLink>
         <button
           className={`${studioStyles.studioLabel} ${styles.calendarShortcut}`}
           type="button"
@@ -89,7 +84,9 @@ export default function VisitorAccount() {
         >
           My calendar
         </button>
-        <AccountIdentity profile={profile} />
+        <div className={studioStyles.user}>
+          <AccountSettings accountRole="visitor" profile={profile} saveProfile={saveProfile} />
+        </div>
       </header>
       <main>
         <section className={styles.hero} aria-labelledby={`${id}-greeting`}>
@@ -159,50 +156,24 @@ export default function VisitorAccount() {
               ) : tab.items.length > 0 ? (
                 <ul className={styles.eventList}>
                   {tab.items.map((event) => (
-                    <li key={event.id} className={styles.eventRow}>
-                      <p className={styles.date}><span>{event.day}</span>{event.weekday}</p>
-                      <div className={styles.thumbnail}>
-                        <Image src={event.image} alt="" fill sizes="(max-width: 640px) 66px, 170px" />
-                      </div>
-                      <div className={styles.eventInfo}>
-                        <p className={styles.category}>{event.category}</p>
-                        <h3>{event.title}</h3>
-                        <p><Image src="/visitor-account/clock.svg" alt="" width={15} height={15} /> {event.schedule.split(", ").at(-1)}</p>
-                        <p><Image src="/visitor-account/location.svg" alt="" width={15} height={15} /> {event.venue}</p>
-                      </div>
-                      <div className={styles.eventActions}>
-                        {tab.label === "Saved" ? (
-                          <EventBookmark
-                            className={styles.savedBookmark}
-                            eventId={event.id}
-                            title={event.title}
-                            onRemove={() => savedTab.current?.focus({ preventScroll: true })}
-                          />
-                        ) : (
-                          <EventGoing
-                            eventId={event.id}
-                            title={event.title}
-                            remove
-                            onRemove={() => goingTab.current?.focus({ preventScroll: true })}
-                          />
-                        )}
-                        <EventDetails event={eventDetailsData(event)} triggerClassName={styles.eventAction}>
-                          <span aria-hidden="true">•••</span>
-                        </EventDetails>
-                      </div>
-                    </li>
+                    <VisitorEventRow
+                      key={event.id}
+                      event={event}
+                      preference={tab.label === "Saved" ? "saved" : "going"}
+                      onRemove={() => (tab.label === "Saved" ? savedTab : goingTab).current?.focus({ preventScroll: true })}
+                    />
                   ))}
                 </ul>
               ) : (
                 <p className={styles.emptyEvents} role="status">
                   {tab.label === "Saved"
                     ? "No saved events yet. Use the bookmark icon on an event card to save it here."
-                    : "No Going events yet. Choose I’m going on a free event to add it here."}
+                    : "No Going events yet. Open a saved event to add it here."}
                 </p>
               )}
             </div>
           ))}
-          {tabs[selected].items && workshopEvent && (
+          {tabs[selected].items && workshopEvent && !deletedDemoEvents.has(workshopEvent.id) && (
             <aside className={styles.workshops}>
               <div>
                 <p className={`${styles.marker} ${styles.accent}`}>Picked for you</p>

@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { setDemoSession } from "@/components/organisms/VisitorLogin/demoSession";
-import { useOrganizationProfile } from "./organizationProfile";
+import { useOrganizationProfile } from "@/lib/organizationProfile";
 import styles from "./OrganizerStudio.module.css";
 
 const links = [
@@ -14,14 +13,14 @@ const links = [
 
 export default function OrganizerSidebar() {
   const pathname = usePathname();
-  const { profile } = useOrganizationProfile();
+  const { profile, signedIn } = useOrganizationProfile();
   const initials = profile.name.split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join("").toUpperCase();
 
   return (
     <aside className={styles.sidebar}>
       <div className={styles.organization}>
         <span className={styles.organizationMark} aria-hidden="true">{initials}</span>
-        <p>{profile.name} <small>Organizer account</small></p>
+        <p>{profile.name} <small>{signedIn ? "Organizer account" : "Organizer preview"}</small></p>
       </div>
       <nav className={styles.navigation} aria-label="Organizer Studio">
         {links.map(({ href, label }, index) => {
@@ -35,9 +34,6 @@ export default function OrganizerSidebar() {
           );
         })}
       </nav>
-      <Link href="/" className={styles.signOut} onClick={() => setDemoSession("organizer", null)}>
-        Log out
-      </Link>
     </aside>
   );
 }

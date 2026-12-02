@@ -237,6 +237,10 @@
   transform: rotate(0.4deg);
 }
 
+.eventRow:focus-within {
+  z-index: 1;
+}
+
 .date {
   display: grid;
   align-content: center;
@@ -293,27 +297,73 @@
 }
 
 .eventActions {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  justify-content: space-between;
   gap: 8px;
   padding: 14px 18px;
 }
 
-.savedBookmark {
-  position: relative;
+.eventTitle {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+  text-transform: inherit;
+}
+
+.eventTitle::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.eventTitle:is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 
 .eventAction {
-  min-width: 30px;
-  min-height: 30px;
-  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
   font-size: 15px;
 }
 
-.eventRow:has(.eventAction:hover) h3 {
-  text-decoration: underline;
+.eventAction:is(:hover, [aria-expanded="true"]),
+.eventMenuItem:is(:hover, :focus-visible) {
+  background: var(--color-accent);
+}
+
+.eventMenuItem {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: start;
+}
+
+.eventMenuItem:focus-visible {
+  outline-offset: -2px;
+}
+
+.eventActionError {
+  max-width: 120px;
+  color: #9c2819;
+  font-size: 12px;
 }
 
 .workshops {

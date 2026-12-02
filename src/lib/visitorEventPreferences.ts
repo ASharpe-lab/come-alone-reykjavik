@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { getDemoSession, subscribeToDemoSession } from "@/components/organisms/VisitorLogin/demoSession";
 
-type EventPreference = "saved" | "going";
+export type EventPreference = "saved" | "going";
 const preferences = ["saved", "going"] as const;
 const changedEvent = "koma:visitor-events-changed";
 
@@ -54,15 +54,15 @@ export function useVisitorEventIds(preference: EventPreference) {
   return { ids: JSON.parse(snapshot) as string[], snapshot };
 }
 
-type VisitorEventTotals = Record<EventPreference, number>;
-const emptyTotals = JSON.stringify({ saved: 0, going: 0 });
+type VisitorEventCounts = Record<EventPreference, number> & { goingByEvent: Record<string, number> };
+const emptyCounts = JSON.stringify({ saved: 0, going: 0, goingByEvent: {} });
 
-function readEventTotals(eventIds: ReadonlySet<string>) {
-  if (eventIds.size === 0) return emptyTotals;
+function readEventCounts(eventIds: ReadonlySet<string>) {
+  if (eventIds.size === 0) return emptyCounts;
 
   try {
     const storage = window.localStorage;
-    const totals: VisitorEventTotals = { saved: 0, going: 0 };
+    const counts: VisitorEventCounts = { saved: 0, going: 0, goingByEvent: Object.create(null) };
     for (let index = 0; index < storage.length; index++) {
       const key = storage.key(index);
       if (!key) continue;
@@ -71,17 +71,23 @@ function readEventTotals(eventIds: ReadonlySet<string>) {
       if (!preference) continue;
 
       const separator = key.indexOf(":", preferenceNamespace(preference).length);
-      if (separator !== -1 && eventIds.has(key.slice(separator + 1))) totals[preference]++;
+      if (separator === -1) continue;
+      const eventId = key.slice(separator + 1);
+      if (!eventIds.has(eventId)) continue;
+
+      counts[preference]++;
+      if (preference === "going") counts.goingByEvent[eventId] = (counts.goingByEvent[eventId] ?? 0) + 1;
     }
-    return JSON.stringify(totals);
+    return JSON.stringify(counts);
   } catch {
-    return emptyTotals;
+    return emptyCounts;
   }
 }
 
-export function useVisitorEventTotals(eventIds: ReadonlySet<string>) {
-  const snapshot = useSyncExternalStore(subscribeToVisitorEvents, () => readEventTotals(eventIds), () => emptyTotals);
-  return JSON.parse(snapshot) as VisitorEventTotals;
+export function useVisitorEventCounts(eventIds: ReadonlySet<string>) {
+  const snapshot = useSyncExternalStore(subscribeToVisitorEvents, () => readEventCounts(eventIds), () => emptyCounts);
+  const { goingByEvent, going, saved } = JSON.parse(snapshot) as VisitorEventCounts;
+  return { going, saved, goingByEvent: new Map(Object.entries(goingByEvent)) };
 }
 
 function isSelected(key: string) {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Space_Grotesk } from "next/font/google";
 import Link from "next/link";
-import VisitorLogin from "@/components/organisms/VisitorLogin/VisitorLogin";
+import HeaderAccount from "./HeaderAccount";
 import styles from "./Header.module.css";
 
 const headerFont = Space_Grotesk({
@@ -22,13 +22,6 @@ type HeaderProps = {
 };
 
 export default function Header({ links, loginHref, listEventHref }: HeaderProps) {
-  const listEventLabel = (
-    <>
-      List an event
-      <Image src="/header-list-event-arrow.svg" alt="" width={17} height={17} />
-    </>
-  );
-
   return (
     <header className={`${styles.header} ${headerFont.variable}`}>
       <Link className={styles.brand} href="/" aria-label="KOMA home">
@@ -44,22 +37,7 @@ export default function Header({ links, loginHref, listEventHref }: HeaderProps)
             {link.label}
           </Link>
         ))}
-        {loginHref && (
-          <Link className={styles.navigationLink} href={loginHref}>
-            Log in
-          </Link>
-        )}
-        {(!loginHref || !listEventHref) && (
-          <VisitorLogin
-            triggerClassName={loginHref ? undefined : styles.navigationLink}
-            organizerTrigger={listEventHref ? undefined : { className: styles.actionLink, label: listEventLabel }}
-          />
-        )}
-        {listEventHref && (
-          <Link className={styles.actionLink} href={listEventHref}>
-            {listEventLabel}
-          </Link>
-        )}
+        <HeaderAccount loginHref={loginHref} listEventHref={listEventHref} />
       </nav>
     </header>
   );

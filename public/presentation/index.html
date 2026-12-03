@@ -284,7 +284,7 @@
         <button type="button" class="node node-server" data-node="server">Next.js server<small>proxy · keys</small></button>
         <button type="button" class="node node-api" data-node="events">Events<small>Supabase</small></button>
         <button type="button" class="node node-api" data-node="straeto">Strætó<small>bus API · planned</small></button>
-        <button type="button" class="node node-api" data-node="weather">Weather<small>API · planned</small></button>
+        <button type="button" class="node node-api" data-node="weather">Weather<small>Open-Meteo</small></button>
         <button type="button" class="node node-mcp" data-node="mcp">MCP server<small>read-only · planned</small></button>
       </div>
       <p class="arch-detail paper" id="arch-detail" aria-live="polite">Pick a box to see what it does.</p>
@@ -305,7 +305,7 @@
           <ul class="bullets">
             <li>API keys live in <code>.env</code> on the server, never in the browser bundle.</li>
             <li>CORS-blocked APIs go through our own Next.js route.</li>
-            <li>Rate limits (planned): the server keeps recent answers for a few minutes, so each API is called less often.</li>
+            <li>Rate limits: the server keeps each day's forecast for an hour (<code>'use cache'</code>), so 100 visitors cause one request to the weather API.</li>
           </ul>
         </div>
       </div>

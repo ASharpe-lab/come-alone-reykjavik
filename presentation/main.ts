@@ -628,7 +628,7 @@ for (const list of $$<HTMLElement>("[data-checklist]")) {
     server: "Next.js route handlers: proxy for CORS-blocked APIs, keeps keys in .env, types every response.",
     events: "Supabase: sign-up, login and the organisations' events. Sign-in is built; the events table is next (issues #25, #33).",
     straeto: "Planned: Strætó route to the event and the last bus home — the reason people dare to go alone. (issue #27)",
-    weather: "Planned: weather at the event time, so nobody is surprised at the bus stop. (issue #28)",
+    weather: "Open-Meteo: weather in Reykjavík when the event starts. Our server asks for it and keeps it for an hour, so nobody is surprised at the bus stop. (issue #28)",
     mcp: "Planned: an existing read-only MCP server, so an AI assistant can look up events with only the permissions it needs. Our teachers asked us to use one before building our own. (issues #2, #36)",
   };
   const nodes = $$<HTMLButtonElement>("#arch .node");

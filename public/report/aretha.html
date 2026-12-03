@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aretha: tests and CI</title>
-  <meta name="description" content="How KOMA checks every pull request automatically before it can reach the live site.">
+  <title>Aretha: automatic checks</title>
+  <meta name="description" content="How KOMA checks every change automatically before it goes online.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
     .verdict.ok { background: var(--color-accent); }
     .verdict.blocked { background: #ffd9cf; }
     .why { font-size: 16px; margin: 4px 0 0; }
-    ol.steps li { margin-bottom: 8px; }
+    ol.steps li { margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -34,27 +34,27 @@
 
   <header>
     <p class="muted"><a href="index.html">← AI report</a> · Code explanation · Aretha</p>
-    <h1>Nothing broken reaches the live site</h1>
-    <p class="lead">My part of KOMA: every pull request is checked automatically by GitHub Actions. If lint, tests, the build or the accessibility checks fail, the pull request cannot be merged into <code>main</code>, so it never reaches Vercel.</p>
+    <h1>A robot checks our code</h1>
+    <p class="lead">Before any change goes online, GitHub checks it automatically. If something is broken, the change is stopped. That way a mistake never reaches the live app.</p>
   </header>
 
   <main id="main">
     <section aria-labelledby="try">
-      <h2 id="try">Try it: break a pull request</h2>
-      <p>Tick the mistakes you want to put in a pull request and see what the CI does.</p>
+      <h2 id="try">Try it</h2>
+      <p>Imagine you send a change to the team. Tick the mistakes it has and see what happens.</p>
       <div class="sim">
         <fieldset>
-          <legend>My pull request has…</legend>
-          <label><input type="checkbox" data-break="lint"> <span>a lint error (an unused variable)</span></label>
-          <label><input type="checkbox" data-break="unit"> <span>a Header without the “List an event” link</span></label>
-          <label><input type="checkbox" data-break="build"> <span>a TypeScript type error</span></label>
-          <label><input type="checkbox" data-break="focus"> <span>a link with <code>outline: none</code></span></label>
-          <label><input type="checkbox" data-break="alt"> <span>an image without <code>alt</code> text</span></label>
-          <label><input type="checkbox" data-break="review"> <span>no approval from a teammate yet</span></label>
+          <legend>My change has…</legend>
+          <label><input type="checkbox" data-break="lint"> <span>messy code (for example a variable I never use)</span></label>
+          <label><input type="checkbox" data-break="unit"> <span>a header with a missing link</span></label>
+          <label><input type="checkbox" data-break="build"> <span>an error that stops the app from building</span></label>
+          <label><input type="checkbox" data-break="focus"> <span>a link you can't see when you use the keyboard</span></label>
+          <label><input type="checkbox" data-break="alt"> <span>an image with no description for screen readers</span></label>
+          <label><input type="checkbox" data-break="review"> <span>no teammate has approved it yet</span></label>
         </fieldset>
 
         <div class="card" style="margin: 0;">
-          <h3>Checks on the pull request</h3>
+          <h3>What GitHub says</h3>
           <ul class="jobs" id="jobs"></ul>
           <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
         </div>
@@ -64,92 +64,81 @@
     <section aria-labelledby="how">
       <h2 id="how">How it works</h2>
       <ol class="steps">
-        <li>Someone opens a pull request on GitHub.</li>
-        <li>GitHub Actions reads <code>.github/workflows/ci.yml</code> and starts two jobs at the same time on a clean Linux computer.</li>
-        <li><strong>Lint, test and build:</strong> <code>npm run lint</code>, then the Vitest tests, then <code>npm run build</code>.</li>
-        <li><strong>Accessibility (axe + keyboard):</strong> builds the app, opens it in a real Chromium with Playwright and runs the axe scan and the keyboard test.</li>
-        <li>The branch rules on <code>main</code> only allow the merge when the checks are green <em>and</em> a teammate approved it.</li>
+        <li>I finish a change and send it to the team on GitHub (a “pull request”).</li>
+        <li>GitHub starts two checks by itself:
+          <ul>
+            <li><strong>Code check:</strong> is the code tidy, do our tests pass, and does the app build?</li>
+            <li><strong>Accessibility check:</strong> a robot opens the app in a real browser, uses it only with the keyboard and scans it for accessibility problems.</li>
+          </ul>
+        </li>
+        <li>A teammate reads the change and approves it.</li>
+        <li>Only when both checks are green <em>and</em> a teammate approved it can the change go online.</li>
       </ol>
+    </section>
 
-      <h3>The workflow (shortened)</h3>
+    <section aria-labelledby="code">
+      <h2 id="code">A look at the code</h2>
+
+      <h3>1. The instructions for GitHub</h3>
+      <p>This file tells GitHub what to do every time someone sends a change: install everything, check the code, run the tests and build the app.</p>
 <pre><code>on:
-  pull_request:          # every pull request
-  push:
-    branches: [main]
+  pull_request:          # every time someone sends a change
 
 jobs:
   check:
-    name: Lint, test and build
     steps:
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build</code></pre>
+      - run: npm ci          # install everything
+      - run: npm run lint    # is the code tidy?
+      - run: npm test        # do the tests pass?
+      - run: npm run build   # does the app build?</code></pre>
 
-      <h3>A unit test (Vitest)</h3>
-      <p>Tests render a component in a fake browser (jsdom) and check what a user would see.</p>
-<pre><code>test("shows the List an event link only when listEventHref is given", () => {
-  const { rerender } = render(&lt;Header links={links} /&gt;);
-  expect(screen.queryByRole("link", { name: /list an event/i })).toBeNull();
+      <h3>2. The keyboard test</h3>
+      <p>Our team rule says: everything must work with the keyboard only. This test presses the Tab key again and again, like a person who can't use a mouse. For every link and button it checks: can I reach it, and can I see where I am?</p>
+<pre><code>// Press Tab until we are back at the start
+await page.keyboard.press("Tab");
 
-  rerender(&lt;Header links={links} listEventHref="/organizer" /&gt;);
-  expect(screen.getByRole("link", { name: /list an event/i }).getAttribute("href")).toBe("/organizer");
-});</code></pre>
-
-      <h3>The keyboard test (Playwright)</h3>
-      <p>Our rule in <code>AGENTS.md</code> is “everything must work with the keyboard only”. The test presses Tab like a person and checks two things for every link and button: it gets focus, and the focus outline is visible.</p>
-<pre><code>for (let press = 0; press &lt; expectedCount + 3; press++) {
-  await page.keyboard.press("Tab");
-  const focused = await focusedElement(page);
-  if (!focused) continue;
-  if (reached.some((item) =&gt; item.id === focused.id)) break; // back to the start
-  reached.push(focused);
-}
-expect(reached).toHaveLength(expectedCount);</code></pre>
-
-      <h3>The axe scan</h3>
-<pre><code>const results = await new AxeBuilder({ page })
-  .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-  .analyze();
-expect(results.violations).toEqual([]);</code></pre>
-      <p>New pages are added to <code>e2e/pages.ts</code>, and from then on they are checked on every pull request.</p>
+// Every link and button must be reached…
+expect(reached).toHaveLength(expectedCount);
+// …and each one must show a visible outline
+expect(withoutVisibleFocus).toEqual([]);</code></pre>
     </section>
 
     <section aria-labelledby="wrong">
       <h2 id="wrong">Where the AI was wrong</h2>
+      <p>I built this with Claude Code. It made mistakes:</p>
       <ul>
-        <li>The first keyboard test stopped halfway: the header and footer have links with the same names, and the test compared names. Now every element gets a number and the test compares numbers.</li>
-        <li>It added a Vite plugin (<code>vite-tsconfig-paths</code>) that is no longer needed. Vite warned about it and we replaced it with a built-in option.</li>
-        <li>It gave me a link to the read-only view of the branch rules instead of the settings page.</li>
+        <li>Its keyboard test stopped halfway. It thought two links were the same because they have the same name (one in the header, one in the footer). We fixed it by giving each element a number.</li>
+        <li>It installed a package we didn't need. The tool warned us, so we removed it.</li>
+        <li>It gave me a GitHub link where I could only read the settings, not change them.</li>
       </ul>
-      <p>To be sure the tests really protect us, I broke the app on purpose (no focus outline, an image without <code>alt</code>) and checked that the tests failed.</p>
+      <p><strong>How I know the checks really work:</strong> I broke the app on purpose (I hid the keyboard outline and removed an image description) and the checks failed, as they should.</p>
     </section>
   </main>
 
   <footer>
-    <p class="muted">Pull requests: <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/pull/62">#62 tests and CI</a> · <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/pull/65">#65 accessibility in CI</a></p>
+    <p class="muted">The code: <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/pull/62">pull request #62 (tests and checks)</a> · <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/pull/65">pull request #65 (accessibility check)</a></p>
   </footer>
 
   <script>
-    // Which mistake makes which check fail. "review" is not a CI job: it is the branch rule on main.
-    const JOBS = [
-      { name: "Lint, test and build", breaks: { lint: "lint error", unit: "Vitest test failed", build: "build failed" } },
-      { name: "Accessibility (axe + keyboard)", breaks: { focus: "keyboard test: no visible focus", alt: "axe: image-alt (critical)", build: "build failed" } },
+    // Which mistake makes which check fail. "review" is not a check: it is the team rule.
+    const CHECKS = [
+      { name: "Code check", breaks: { lint: "the code is messy", unit: "a test failed", build: "the app doesn't build" } },
+      { name: "Accessibility check", breaks: { focus: "you can't see where you are with the keyboard", alt: "an image has no description", build: "the app doesn't build" } },
     ];
-    const jobsList = document.getElementById("jobs");
+    const list = document.getElementById("jobs");
     const verdict = document.getElementById("verdict");
     const boxes = [...document.querySelectorAll("input[data-break]")];
 
     function update() {
       const chosen = new Set(boxes.filter((box) => box.checked).map((box) => box.dataset.break));
       let anyFailed = false;
-      jobsList.replaceChildren(...JOBS.map((job) => {
-        const reasons = Object.entries(job.breaks).filter(([key]) => chosen.has(key)).map(([, reason]) => reason);
+      list.replaceChildren(...CHECKS.map((check) => {
+        const reasons = Object.entries(check.breaks).filter(([key]) => chosen.has(key)).map(([, reason]) => reason);
         const failed = reasons.length > 0;
         anyFailed ||= failed;
         const item = document.createElement("li");
         item.className = failed ? "fail" : "pass";
-        item.innerHTML = `<span class="mark">${failed ? "✗ Failed" : "✓ Passed"}</span><span>${job.name}</span>`;
+        item.innerHTML = `<span class="mark">${failed ? "✗ Failed" : "✓ Passed"}</span><span>${check.name}</span>`;
         if (failed) {
           const why = document.createElement("p");
           why.className = "why";
@@ -158,13 +147,13 @@ expect(results.violations).toEqual([]);</code></pre>
         }
         return item;
       }));
-      const reasons = [];
-      if (anyFailed) reasons.push("a check failed");
-      if (chosen.has("review")) reasons.push("it needs one approval");
-      verdict.className = `verdict ${reasons.length ? "blocked" : "ok"}`;
-      verdict.textContent = reasons.length
-        ? `Merge blocked: ${reasons.join(" and ")}.`
-        : "Ready to merge: all checks passed and a teammate approved it.";
+      const problems = [];
+      if (anyFailed) problems.push("a check failed");
+      if (chosen.has("review")) problems.push("a teammate must approve it first");
+      verdict.className = `verdict ${problems.length ? "blocked" : "ok"}`;
+      verdict.textContent = problems.length
+        ? `Stopped: ${problems.join(" and ")}.`
+        : "Ready to go online!";
     }
 
     boxes.forEach((box) => box.addEventListener("change", update));

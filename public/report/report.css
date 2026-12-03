@@ -63,7 +63,8 @@ th { background: var(--color-accent); }
 tr:last-child td { border-bottom: 0; }
 
 code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; background: #fff; padding: 1px 4px; border: 1px solid var(--color-ink); }
-pre { background: var(--color-ink); color: var(--color-paper); padding: 16px; overflow-x: auto; font-size: 15px; }
+/* Long lines wrap instead of scrolling, so keyboard users never need to scroll inside the code. */
+pre { background: var(--color-ink); color: var(--color-paper); padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
 pre code { background: none; border: 0; padding: 0; color: inherit; }
 
 footer { padding-top: 48px; padding-bottom: 48px; }

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { Space_Grotesk } from "next/font/google";
 import Link from "next/link";
+
 import HeaderAccount from "./HeaderAccount";
+import LoginModal from "@/components/organisms/LoginModal/LoginModal";
 import styles from "./Header.module.css";
 
 const headerFont = Space_Grotesk({
@@ -38,6 +40,12 @@ export default function Header({ links, loginHref, listEventHref }: HeaderProps)
           </Link>
         ))}
         <HeaderAccount loginHref={loginHref} listEventHref={listEventHref} />
+        <LoginModal />
+        {listEventHref && (
+          <Link className={styles.actionLink} href={listEventHref}>
+            List an event <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </nav>
     </header>
   );

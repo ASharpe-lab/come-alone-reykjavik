@@ -68,3 +68,8 @@ pre { background: var(--color-ink); color: var(--color-paper); padding: 16px; wh
 pre code { background: none; border: 0; padding: 0; color: inherit; }
 
 footer { padding-top: 48px; padding-bottom: 48px; }
+
+.log { margin: 0; }
+.log dt { font-weight: 700; margin-top: 14px; }
+.log dt:first-child { margin-top: 0; }
+.log dd { margin: 4px 0 0; }

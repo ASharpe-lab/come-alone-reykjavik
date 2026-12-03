@@ -25,7 +25,7 @@
         <li><a href="#ai-wrong">AI mistakes</a></li>
         <li><a href="#code">Code explanations</a></li>
         <li><a href="#how">How we used AI</a></li>
-        <li><a href="#notes">Daily notes</a></li>
+        <li><a href="#notes">Work notes</a></li>
       </ul>
     </nav>
   </header>
@@ -70,25 +70,24 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th scope="col">When</th><th scope="col">What we decided</th><th scope="col">Why</th><th scope="col">Issue</th></tr>
+            <tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Issue</th></tr>
           </thead>
           <tbody>
-            <tr><td>16 Nov</td><td>Our teachers approved our idea. We will use an MCP server that already exists, and only build our own if none fits.</td><td>We asked the teachers what the brief meant.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/2">#2</a></td></tr>
-            <tr><td>16 Nov</td><td>We wrote our team rules and our AI rules.</td><td>So everyone, people and AI tools, works the same way.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/4">#4</a>, <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/5">#5</a></td></tr>
-            <tr><td>November</td><td>We use Supabase for sign-up and login.</td><td>It works well with Next.js and TypeScript, and we could start before the event data was ready.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/12">#12</a></td></tr>
-            <tr><td>November</td><td>Everyone sketched ideas alone, then we voted for the pages to build.</td><td>Every voice counts; the decider breaks ties.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/13">#13</a></td></tr>
-            <tr><td>1 Dec</td><td>The app is online on Vercel.</td><td>The audience and our test users can try it on their phones.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/29">#29</a></td></tr>
-            <tr><td>1 Dec</td><td>Code only goes online after a teammate approves it and the automatic checks pass.</td><td>So a mistake never breaks the live app.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/22">#22</a></td></tr>
-            <tr><td>3 Dec</td><td>The automatic checks also test accessibility and keyboard use.</td><td>Our rule: everything must work with the keyboard only.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/37">#37</a></td></tr>
+            <tr><td>Project idea discussed and voted on by the team, checking how the chosen idea meets the MCP server requirement.</td><td>The brief requires at least one MCP server. An existing server is used; a new one is only built if none fits.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/2">#2</a></td></tr>
+            <tr><td>Team and AI rules written.</td><td>So people and AI tools work the same way.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/4">#4</a>, <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/5">#5</a></td></tr>
+            <tr><td>Supabase chosen for sign-up and login.</td><td>It works well with Next.js and TypeScript, and work could start before the event data was ready.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/12">#12</a></td></tr>
+            <tr><td>Ideas sketched individually, then the pages to build chosen by vote.</td><td>Every voice counts; the decider breaks ties.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/13">#13</a></td></tr>
+            <tr><td>App published online on Vercel.</td><td>The audience and test users can try it on their phones.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/29">#29</a></td></tr>
+            <tr><td>Code goes online only after a teammate approves it and the automatic checks pass.</td><td>A mistake never breaks the live app.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/22">#22</a></td></tr>
+            <tr><td>Automatic checks extended to accessibility and keyboard use.</td><td>Team rule: everything must work with the keyboard only.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/37">#37</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="todo" style="margin-top: 20px;">Design decisions from FigJam.</p>
+      <p class="todo" style="margin-top: 20px;">Add the design decisions made on FigJam during the design sprint.</p>
     </section>
 
     <section aria-labelledby="ai-wrong">
       <h2 id="ai-wrong">When the AI was wrong</h2>
-      <p>AI made mistakes. These are real ones, and how we noticed them.</p>
       <div class="cards">
         <article class="card">
           <h3>It added something we didn't need</h3>
@@ -151,7 +150,7 @@
             <li>The interactive presentation.</li>
             <li>Setting up the automatic tests and checks (#22, #37).</li>
             <li>Step-by-step help to put the app online (#29).</li>
-            <li>A first draft of this report.</li>
+            <li>Help building this web page. I always gave the content.</li>
           </ul>
           <p class="muted">I ran every step myself, read the code and corrected the content. Nothing about our research came from AI.</p>
         </article>
@@ -174,8 +173,21 @@
     </section>
 
     <section aria-labelledby="notes">
-      <h2 id="notes">Daily notes</h2>
-      <p class="todo">Links to our daily notes (Done / Next / Blocked).</p>
+      <h2 id="notes">Work notes</h2>
+      <p>A short summary of what each of us worked on.</p>
+
+      <article class="card">
+        <h3>Aretha</h3>
+        <dl class="log">
+          <dt>First week</dt>
+          <dd>Created and organised the GitHub repository and project. Wrote the issues, specified each one and explained them to the team. Wrote the first team rules in <code>AGENTS.md</code>. Created the FigJam file and asked teammates for the input each part needed.</dd>
+          <dt>30 Nov – 1 Dec</dt>
+          <dd>Built the interactive presentation. Set up the automatic tests and checks on every pull request (#22). Protected the <code>main</code> branch: approval and passing checks are needed before merging. Published the app on Vercel (#29) and added a QR code to the live app (#44).</dd>
+          <dt>2 – 3 Dec</dt>
+          <dd>Reviewed the open issues and pull requests and set the priorities. Added the accessibility and keyboard checks (#37). Built this AI report and my code explanation page (#40, #41). Kept filling in the presentation.</dd>
+        </dl>
+      </article>
+      <p class="todo">Liubov, Luna and Kristófer: a short summary of your work.</p>
     </section>
   </main>
 

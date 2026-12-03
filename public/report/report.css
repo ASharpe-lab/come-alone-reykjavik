@@ -73,3 +73,6 @@ footer { padding-top: 48px; padding-bottom: 48px; }
 .log dt { font-weight: 700; margin-top: 14px; }
 .log dt:first-child { margin-top: 0; }
 .log dd { margin: 4px 0 0; }
+
+/* Small explanation next to a heading, e.g. "Work notes (our daily notes, summarised)". */
+.heading-note { font-family: "Space Grotesk", Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 400; letter-spacing: 0; color: var(--color-muted); }

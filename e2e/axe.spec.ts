@@ -2,6 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { PAGES } from "./pages";
 
+// Scan the page without animations. The event cards fade in while you scroll, and axe
+// would measure the colour contrast of cards that are still half faded out of view.
+// The site turns these animations off for people who ask for reduced motion.
+test.use({ reducedMotion: "reduce" });
+
 for (const { name, path } of PAGES) {
   test(`${name} has no axe accessibility violations`, async ({ page }) => {
     await page.goto(path);

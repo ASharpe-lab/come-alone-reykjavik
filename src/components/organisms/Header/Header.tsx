@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import LoginModal from "@/components/organisms/LoginModal/LoginModal";
 import styles from "./Header.module.css";
 
 export type HeaderLink = {
@@ -26,6 +27,7 @@ export default function Header({ links, listEventHref }: HeaderProps) {
             {link.label}
           </Link>
         ))}
+        <LoginModal />
         {listEventHref && (
           <Link className={styles.actionLink} href={listEventHref}>
             List an event <span aria-hidden="true">→</span>

@@ -462,8 +462,10 @@ for (const list of $$<HTMLElement>("[data-checklist]")) {
 /* ---------- before / after slider ---------- */
 
 (() => {
-  const range = $<HTMLInputElement>("#compare-range");
-  const compare = $<HTMLElement>("#compare");
+  // Only runs if the deck has a before/after slide.
+  const range = document.querySelector<HTMLInputElement>("#compare-range");
+  const compare = document.querySelector<HTMLElement>("#compare");
+  if (!range || !compare) return;
   const update = (): void => compare.style.setProperty("--split", `${range.value}%`);
   range.addEventListener("input", update);
   update();

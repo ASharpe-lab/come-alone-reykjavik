@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOMA AI report</title>
+  <meta name="description" content="How our team built KOMA and how we used AI along the way.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <p class="muted">Vefskólinn · Module 4 · Come Alone Reykjavík (KOMA)</p>
+    <h1>AI report</h1>
+    <p class="lead">How we built KOMA, what we decided, and how we used AI: where it helped us and where it made mistakes.</p>
+    <nav aria-label="Report sections">
+      <ul>
+        <li><a href="#try-it">Try it</a></li>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#decisions">Our decisions</a></li>
+        <li><a href="#ai-wrong">AI mistakes</a></li>
+        <li><a href="#code">Code explanations</a></li>
+        <li><a href="#how">How we used AI</a></li>
+        <li><a href="#notes">Work notes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="try-it">
+      <h2 id="try-it">Try it</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>The app</h3>
+          <p><a href="https://come-alone-reykjavik.vercel.app/">come-alone-reykjavik.vercel.app</a></p>
+          <p class="muted">Open it on your phone.</p>
+        </article>
+        <article class="card">
+          <h3>The code</h3>
+          <p><a href="https://github.com/ASharpe-lab/come-alone-reykjavik">Our GitHub repository</a></p>
+          <p class="muted">All our tasks (issues) and code reviews are there.</p>
+        </article>
+        <article class="card">
+          <h3>The presentation</h3>
+          <p><a href="../presentation/index.html">Open the slides</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">The problem</h2>
+      <article class="card">
+        <p>Finding events in Iceland is difficult because they are spread across many different platforms, and none of them lets people filter by what they actually like.</p>
+        <p class="muted">KOMA puts small local events in one place. Visitors can filter them and add them to their calendar. Small organisations add and update their own events.</p>
+      </article>
+      <article class="card">
+        <h3>Who we talked to</h3>
+        <p>2 tourists, 2 foreign residents, 1 local and 1 event organiser.</p>
+      </article>
+      <article class="card">
+        <h3>How might we…</h3>
+        <ol>
+          <li>help people find any kind of event in the city based on their preferences?</li>
+          <li>help bring all of the city’s events together in one app or website?</li>
+          <li>help organisers get the widest possible reach for their events?</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h3>What we learned from the interviews</h3>
+        <p>What surprised us most: Reykjavík has so many indoor activities and events, yet nobody had a clear place to find them or knew where to start.</p>
+        <ul>
+          <li><strong>No clear place to start.</strong> “I wouldn’t know where to start.”</li>
+          <li><strong>Events are spread across many platforms.</strong> People check Facebook and several websites, and rely on friends and coworkers to hear about plans. “It’s a tedious process.”</li>
+          <li><strong>They find out too late.</strong> People find things by trial and error, and often hear about events after they happen.</li>
+          <li><strong>They feel unsure before going.</strong> They don’t know what to expect, and feel lost when exploring on their own.</li>
+        </ul>
+        <p class="muted">What they would like (still to validate): one clear place to find events, events filtered by their own interests, and knowing what to expect before going. From our empathy map on the <a href="https://www.figma.com/board/cm1U0tGbFH26KqUruPVKyt/Untitled?node-id=0-1&amp;t=pvDG3BoC4eLKFISD-1">FigJam board</a>.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="decisions">
+      <h2 id="decisions">Our decisions</h2>
+      <p>The most important choices we made, and why. You can read the discussion in each GitHub issue.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Link</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Project idea discussed and voted on by the team, checking how the chosen idea meets the MCP server requirement.</td><td>The brief requires at least one MCP server. An existing server is used; a new one is only built if none fits.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/2">#2</a></td></tr>
+            <tr><td>Team and AI rules written.</td><td>So people and AI tools work the same way.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/4">#4</a>, <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/5">#5</a></td></tr>
+            <tr><td>Supabase chosen for sign-up and login.</td><td>It works well with Next.js and TypeScript, and work could start before the event data was ready.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/12">#12</a></td></tr>
+            <tr><td>Ideas sketched individually, then the pages to build chosen by vote.</td><td>Every voice counts; the decider breaks ties.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/13">#13</a></td></tr>
+            <tr><td>Design decisions made on FigJam during the design sprint.</td><td>The team's sketches, votes and design choices are kept in one shared board.</td><td><a href="https://www.figma.com/board/cm1U0tGbFH26KqUruPVKyt/Untitled?node-id=0-1&amp;t=pvDG3BoC4eLKFISD-1">FigJam board</a></td></tr>
+            <tr><td>App published online on Vercel.</td><td>The audience and test users can try it on their phones.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/29">#29</a></td></tr>
+            <tr><td>Code goes online only after a teammate approves it and the automatic checks pass.</td><td>A mistake never breaks the live app.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/22">#22</a></td></tr>
+            <tr><td>Automatic checks extended to accessibility and keyboard use.</td><td>Team rule: everything must work with the keyboard only.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/37">#37</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="ai-wrong">
+      <h2 id="ai-wrong">When the AI was wrong</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>It added something we didn't need</h3>
+          <p>When setting up the tests, the AI installed an extra package. The tool itself warned us it was no longer needed, so we removed it.</p>
+        </article>
+        <article class="card">
+          <h3>It installed the wrong version</h3>
+          <p>The installation failed because two packages needed different versions. We updated one of them and it worked.</p>
+        </article>
+        <article class="card">
+          <h3>It gave me the wrong link</h3>
+          <p>It sent me to a GitHub page where I could only read the settings, not change them. I couldn't find the option, told it, and it gave me the right page.</p>
+        </article>
+        <article class="card">
+          <h3>Its test stopped halfway</h3>
+          <p>The keyboard test thought two links were the same because they have the same name (one in the header, one in the footer). We saw it when we ran the test and fixed it.</p>
+        </article>
+      </div>
+      <p class="todo">Mistakes from your own AI work (each member).</p>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code">Code explanations</h2>
+      <p>Each of us explains one difficult part of our own code.</p>
+      <ul>
+        <li><a href="aretha.html">Aretha: how every change is checked automatically before it goes online</a></li>
+      </ul>
+      <ul>
+        <li>Liubov: Login with Supabase</li>
+      </ul>
+      <ul>
+        <li>Luna: how the event search works</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How we used AI</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>We let AI…</h3>
+          <ul>
+            <li>help us write interview questions;</li>
+            <li>translate and organise our real interview notes;</li>
+            <li>suggest themes, which we then checked ourselves;</li>
+            <li>explain code and suggest how to build things;</li>
+            <li>help with documentation and tests.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>We never let AI…</h3>
+          <ul>
+            <li>invent people, interviews, answers, quotes, events or users;</li>
+            <li>present guesses as research;</li>
+            <li>replace talking to real users;</li>
+            <li>make final decisions without the team.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 style="margin-top: 32px;">Who used it for what</h3>
+      <div class="cards">
+        <article class="card">
+          <h3>Aretha · Claude Code</h3>
+          <ul>
+            <li>The interactive presentation.</li>
+            <li>Setting up the automatic tests and checks (#22, #37).</li>
+            <li>Step-by-step help to put the app online (#29).</li>
+            <li>Help building this web page. I always gave the content.</li>
+          </ul>
+          <p class="muted">I ran every step myself, read the code and corrected the content. Nothing about our research came from AI.</p>
+        </article>
+        <article class="card">
+          <h3>Luna · Codex</h3>
+          <p>The homepage, the clickable Figma prototype, the account pages and Organizer Studio (more than 50 tasks, 27 Nov – 2 Dec).</p>
+          <p class="muted">Every task is listed in <code>AI_REPORT.md</code> (pull request #56).</p>
+          <p class="todo">What you checked or changed.</p>
+        </article>
+        <article class="card">
+          <h3>Liubov</h3>
+          <p class="todo">Which AI tools, and what for. One or two AI mistakes.</p>
+          <p class="muted">For the Supabase login (#63) she checked sign-up, login, staying signed in after a refresh, and logout in the test Supabase project.</p>
+        </article>
+        <article class="card">
+          <h3>Kristófer</h3>
+          <p class="todo">Which tools, for what, and what you checked.</p>
+        </article>
+      </div>
+      <p class="muted">The full list, task by task, is in <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/blob/main/AI_REPORT.md"><code>AI_REPORT.md</code></a>.</p>
+    </section>
+
+    <section aria-labelledby="notes">
+      <h2 id="notes">Work notes <small class="heading-note">(our daily notes, summarised)</small></h2>
+      <p>A short summary of what each of us worked on.</p>
+
+      <article class="card">
+        <h3>Aretha</h3>
+        <dl class="log">
+          <dt>First week</dt>
+          <dd>Created and organised the GitHub repository and project. Wrote the issues, specified each one and explained them to the team. Wrote the first team rules in <code>AGENTS.md</code>. Created the FigJam file and asked teammates for the input each part needed.</dd>
+          <dt>30 Nov – 1 Dec</dt>
+          <dd>Built the interactive presentation. Set up the automatic tests and checks on every pull request (#22). Protected the <code>main</code> branch: approval and passing checks are needed before merging. Published the app on Vercel (#29) and added a QR code to the live app (#44).</dd>
+          <dt>2 – 3 Dec</dt>
+          <dd>Reviewed the open issues and pull requests and set the priorities. Added the accessibility and keyboard checks (#37). Built this AI report and my code explanation page (#40, #41). Kept filling in the presentation.</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <h3>Liubov</h3>
+        <dl class="log">
+          <dt>First week</dt>
+          <dd>Planned the design sprint and the team roles. Asked the teachers to approve the idea and the MCP requirement. Wrote the team and AI rules, the first problem statement and the interview guide.</dd>
+          <dt>25 – 26 Nov</dt>
+          <dd>Built the shared Header and Footer (#50) and organised the component folders (#53).</dd>
+          <dt>26 Nov – 3 Dec</dt>
+          <dd>Built sign-up, login and logout with Supabase, including database access rules (#63).</dd>
+        </dl>
+        <p class="muted">Based on Liubov’s GitHub issues and pull requests, to be checked by Liubov.</p>
+      </article>
+      <p class="todo">Luna and Kristófer: a short summary of your work.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">Come Alone Reykjavík · Vefskólinn 2026</p>
+  </footer>
+</body>
+</html>

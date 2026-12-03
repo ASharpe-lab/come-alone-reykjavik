@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aretha: automatic checks</title>
+  <meta name="description" content="How KOMA checks every change automatically before it goes online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="report.css">
+  <style>
+    .sim { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    fieldset { border: var(--border); background: #fff; padding: 16px 20px; margin: 0; }
+    legend { font-weight: 700; padding: 0 6px; }
+    label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+    input[type="checkbox"] { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--color-ink); }
+    input[type="checkbox"]:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+    .jobs { list-style: none; padding: 0; margin: 0 0 12px; }
+    .jobs li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 2px solid var(--color-ink); }
+    .jobs li:last-child { border-bottom: 0; }
+    .mark { font-weight: 700; min-width: 4.5em; }
+    .pass .mark { color: #2f6b12; }
+    .fail .mark { color: #a8321e; }
+    .verdict { font-weight: 700; padding: 10px 12px; border: var(--border); }
+    .verdict.ok { background: var(--color-accent); }
+    .verdict.blocked { background: #ffd9cf; }
+    .why { font-size: 16px; margin: 4px 0 0; }
+    ol.steps li { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <p class="muted"><a href="index.html">← AI report</a> · Code explanation · Aretha</p>
+    <h1>A robot checks our code</h1>
+    <p class="lead">Before any change goes online, GitHub checks it automatically. If something is broken, the change is stopped. That way a mistake never reaches the live app.</p>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="try">
+      <h2 id="try">Try it</h2>
+      <p>Imagine you send a change to the team. Tick the mistakes it has and see what happens.</p>
+      <div class="sim">
+        <fieldset>
+          <legend>My change has…</legend>
+          <label><input type="checkbox" data-break="lint"> <span>messy code (for example a variable I never use)</span></label>
+          <label><input type="checkbox" data-break="unit"> <span>a header with a missing link</span></label>
+          <label><input type="checkbox" data-break="build"> <span>an error that stops the app from building</span></label>
+          <label><input type="checkbox" data-break="focus"> <span>a link you can't see when you use the keyboard</span></label>
+          <label><input type="checkbox" data-break="alt"> <span>an image with no description for screen readers</span></label>
+          <label><input type="checkbox" data-break="review"> <span>no teammate has approved it yet</span></label>
+        </fieldset>
+
+        <div class="card" style="margin: 0;">
+          <h3>What GitHub says</h3>
+          <ul class="jobs" id="jobs"></ul>
+          <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol class="steps">
+        <li>I finish a change and send it to the team on GitHub (a “pull request”).</li>
+        <li>GitHub starts two checks by itself:
+          <ul>
+            <li><strong>Code check:</strong> is the code tidy, do our tests pass, and does the app build?</li>
+            <li><strong>Accessibility check:</strong> a robot opens the app in a real browser, uses it only with the keyboard and scans it for accessibility problems.</li>
+          </ul>
+        </li>
+        <li>A teammate reads the change and approves it.</li>
+        <li>Only when both checks are green <em>and</em> a teammate approved it can the change go online.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code">A look at the code</h2>
+
+      <h3>1. The instructions for GitHub</h3>
+      <p>This file tells GitHub what to do every time someone sends a change: install everything, check the code, run the tests and build the app.</p>
+<pre><code>on:
+  pull_request:          # every time someone sends a change
+
+jobs:
+  check:
+    steps:
+      - run: npm ci          # install everything
+      - run: npm run lint    # is the code tidy?
+      - run: npm test        # do the tests pass?
+      - run: npm run build   # does the app build?</code></pre>
+
+      <h3>2. The keyboard test</h3>
+      <p>Our team rule says: everything must work with the keyboard only. This test presses the Tab key again and again, like a person who can't use a mouse. For every link and button it checks: can I reach it, and can I see where I am?</p>
+<pre><code>// Press Tab until we are back at the start
+await page.keyboard.press("Tab");
+
+// Every link and button must be reached…
+expect(reached).toHaveLength(expectedCount);
+// …and each one must show a visible outline
+expect(withoutVisibleFocus).toEqual([]);</code></pre>
+    </section>
+
+    <section aria-labelledby="wrong">
+      <h2 id="wrong">Where the AI was wrong</h2>
+      <p>I built this with Claude Code. It made mistakes:</p>
+      <ul>
+        <li>Its keyboard test stopped halfway. It thought two links were the same because they have the same name (one in the header, one in the footer). We fixed it by giving each element a number.</li>
+        <li>It installed a package we didn't need. The tool warned us, so we removed it.</li>
+        <li>It gave me a GitHub link where I could only read the settings, not change them.</li>
+      </ul>
+      <p><strong>How I know the checks really work:</strong> I broke the app on purpose (I hid the keyboard outline and removed an image description) and the checks failed, as they should.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">The code: <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/pull/62">pull request #62 (tests and checks)</a> · <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/pull/65">pull request #65 (accessibility check)</a></p>
+  </footer>
+
+  <script>
+    // Which mistake makes which check fail. "review" is not a check: it is the team rule.
+    const CHECKS = [
+      { name: "Code check", breaks: { lint: "the code is messy", unit: "a test failed", build: "the app doesn't build" } },
+      { name: "Accessibility check", breaks: { focus: "you can't see where you are with the keyboard", alt: "an image has no description", build: "the app doesn't build" } },
+    ];
+    const list = document.getElementById("jobs");
+    const verdict = document.getElementById("verdict");
+    const boxes = [...document.querySelectorAll("input[data-break]")];
+
+    function update() {
+      const chosen = new Set(boxes.filter((box) => box.checked).map((box) => box.dataset.break));
+      let anyFailed = false;
+      list.replaceChildren(...CHECKS.map((check) => {
+        const reasons = Object.entries(check.breaks).filter(([key]) => chosen.has(key)).map(([, reason]) => reason);
+        const failed = reasons.length > 0;
+        anyFailed ||= failed;
+        const item = document.createElement("li");
+        item.className = failed ? "fail" : "pass";
+        item.innerHTML = `<span class="mark">${failed ? "✗ Failed" : "✓ Passed"}</span><span>${check.name}</span>`;
+        if (failed) {
+          const why = document.createElement("p");
+          why.className = "why";
+          why.textContent = reasons.join(", ");
+          item.lastChild.append(why);
+        }
+        return item;
+      }));
+      const problems = [];
+      if (anyFailed) problems.push("a check failed");
+      if (chosen.has("review")) problems.push("a teammate must approve it first");
+      verdict.className = `verdict ${problems.length ? "blocked" : "ok"}`;
+      verdict.textContent = problems.length
+        ? `Stopped: ${problems.join(" and ")}.`
+        : "Ready to go online!";
+    }
+
+    boxes.forEach((box) => box.addEventListener("change", update));
+    update();
+  </script>
+</body>
+</html>

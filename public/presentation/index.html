@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOMA Presentation</title>
+  <meta name="description" content="KOMA — Come Alone Reykjavík. Vefskólinn Module 4 group presentation, 4 December 2026.">
+  <link rel="icon" href="img/koma-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#deck">Skip to slides</a>
+
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Open the KOMA app">
+      <img src="img/koma-mark.svg" alt="" width="34" height="32">
+      <span>KOMA</span>
+    </a>
+    <nav class="sections" aria-label="Presentation sections">
+      <button type="button" data-jump="intro"><span>Intro</span></button>
+      <button type="button" data-jump="design"><span>Design</span></button>
+      <button type="button" data-jump="code"><span>Programming</span></button>
+      <button type="button" data-jump="qa"><span>Q&amp;A</span></button>
+    </nav>
+  </header>
+
+  <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
+
+  <main id="deck" class="deck" tabindex="-1" aria-roledescription="carousel" aria-label="KOMA presentation">
+
+    <!-- ============ TITLE ============ -->
+    <section class="slide slide-title" data-section="intro" data-title="KOMA">
+      <div class="title-copy">
+        <p class="eyebrow">Vefskólinn · Module 4 · 4 Dec 2026</p>
+        <h1 class="mega"><span>Come alone.</span> <span>Leave with</span> <span>the city.</span></h1>
+        <p class="sticker">KOMA helps people find small Reykjavík events that feel easy to go to alone.</p>
+      </div>
+      <div class="title-art" aria-hidden="true">
+        <div class="blob blob-blue"></div>
+        <div class="blob blob-orange"></div>
+        <img class="title-photo" src="img/koma-reykjavik-hero.jpg" alt="city of Reykjavik with people walking">
+        <span class="coords">64°08′ N</span>
+      </div>
+      <ul class="team" aria-label="Team">
+        <li>Aretha</li>
+        <li>Liubov</li>
+        <li>Luna</li>
+        <li>Kristófer</li>
+      </ul>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="slide" data-section="intro" data-title="Try it now">
+      <p class="eyebrow">Trying it out</p>
+      <h2 class="headline">Take out your phone.</h2>
+      <div class="split">
+        <div class="qr-card">
+          <div id="qr" class="qr" role="img" aria-label="QR code for the live KOMA app"></div>
+          <p class="qr-url" id="qr-url">—</p>
+        </div>
+        <div class="stack">
+          <p class="lead">Scan, browse tonight's events, open one, and press <strong>Going</strong>. No account needed to look around.</p>
+          <form class="url-form" id="url-form">
+            <label for="live-url">Live URL (saved on this device)</label>
+            <div class="url-row">
+              <input id="live-url" type="url" inputmode="url" placeholder="https://come-alone-reykjavik.vercel.app" autocomplete="off">
+              <button type="submit" class="btn">Update QR</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-section="intro" data-title="The problem">
+      <p class="eyebrow">The problem</p>
+      <h2 class="headline">Going out alone in Iceland is harder than it should be.</h2>
+      <div class="cards-3">
+        <article class="paper tilt-l">
+          <h3>Problem statement</h3>
+          <p>Finding events in Iceland is difficult because they are spread across many different platforms, and none of them lets people filter by what they actually like. </p>
+        </article>
+        <article class="paper tilt-r">
+          <h3>Who it is for</h3>
+          <p>Residents and visitors who want to join something small — a book club, a workshop, a quiz — without bringing a friend.</p>
+        </article>
+        <article class="paper">
+          <h3>Who keeps it updated</h3>
+          <p>Small local organisations, through KOMA's own CMS, simple enough to use without training.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" data-section="intro" data-title="Product demo">
+      <p class="eyebrow">Product demo · live</p>
+      <h2 class="headline">Two people, one flow each.</h2>
+      <div class="split">
+        <ol class="flow" data-checklist="demo-visitor" aria-label="Visitor demo steps">
+          <li><button type="button">Browse events on the home page</button></li>
+          <li><button type="button">Search and filter by date or category</button></li>
+          <li><button type="button">Open an event: details, labels, getting there</button></li>
+          <li><button type="button">Bookmark it, or press Going</button></li>
+          <li><button type="button">See it in the visitor calendar</button></li>
+        </ol>
+        <ol class="flow flow-orange" data-checklist="demo-organizer" aria-label="Organizer demo steps">
+          <li><button type="button">Sign in as an organisation</button></li>
+          <li><button type="button">Organizer Studio: overview and My events</button></li>
+          <li><button type="button">Create an event with category and tags</button></li>
+          <li><button type="button">Publish it</button></li>
+          <li><button type="button">It appears on the home page</button></li>
+        </ol>
+      </div>
+      <p class="hint">Click a step to tick it off during the demo. Do the whole flow with the keyboard only.</p>
+    </section>
+
+    <section class="slide" data-section="intro" data-title="Work organization">
+      <p class="eyebrow">Work organization</p>
+      <h2 class="headline">Four developers. Temporary roles.</h2>
+      <div class="roles">
+        <article class="role"><span class="role-tag">Decider</span><strong>Liubov</strong><p>Final call when the team can't agree in time.</p></article>
+        <article class="role"><span class="role-tag">GitHub workflow</span><strong>Aretha</strong><p>Board, issues and branch conventions.</p></article>
+        <article class="role"><span class="role-tag">Sprint facilitator</span><strong >Kristófer</strong><p>Keeps meetings focused and on schedule.</p></article>
+        <article class="role"><span class="role-tag">Research &amp; Figma</span><strong>Luna</strong><p>Interview evidence and shared Figma files.</p></article>
+      </div>
+      <div class="daily">
+        <span class="label">Daily update</span>
+        <span class="chip chip-lime">Done</span><span class="chip chip-yellow">Next</span><span class="chip chip-orange">Blocked</span>
+      </div>
+    </section>
+
+    <section class="slide" data-section="intro" data-title="From task to feature">
+      <p class="eyebrow">From task to feature</p>
+      <h2 class="headline">Every feature starts as an issue.</h2>
+      <ol class="pipeline" id="pipeline">
+        <li><button type="button" data-step="0"><b>Issue</b><span>#50 Reusable header &amp; footer</span></button></li>
+        <li><button type="button" data-step="1"><b>Owner</b><span>One person, a deadline, acceptance criteria</span></button></li>
+        <li><button type="button" data-step="2"><b>Branch</b><span>feature/header-footer</span></button></li>
+        <li><button type="button" data-step="3"><b>Pull request</b><span>#52 · 3 reviews</span></button></li>
+        <li><button type="button" data-step="4"><b>Merge</b><span>25 Nov · lint + build first</span></button></li>
+      </ol>
+      <p class="pipeline-detail" id="pipeline-detail" aria-live="polite">Press a step, or use ← → inside the row.</p>
+      <dl class="stats">
+        <div><dt>Issues</dt><dd data-count="60">60</dd></div>
+        <div><dt>Pull requests</dt><dd data-count="7">7</dd></div>
+        <div><dt>Branches</dt><dd data-count="5">5</dd></div>
+      </dl>
+      <p class="todo-note todo" data-todo="Update the numbers on presentation day">Numbers from 1 Dec — update them on Friday.</p>
+    </section>
+
+    <section class="slide" data-section="intro" data-title="Tech stack">
+      <p class="eyebrow">Tools used / tech stack</p>
+      <h2 class="headline">Why this stack.</h2>
+      <ul class="stack-grid">
+        <li class="tech"><b>Next.js 16</b><span>Pages and a server in one project, so API keys can stay on the server.</span></li>
+        <li class="tech"><b>React 19</b><span>Components that mirror the Figma components one to one.</span></li>
+        <li class="tech"><b>TypeScript</b><span>Required by the brief: typed props and typed API responses.</span></li>
+        <li class="tech"><b>CSS Modules</b><span>Scoped styles per component, shared tokens in globals.css.</span></li>
+        <li class="tech"><b>Supabase Auth.</b><span>It works with our Next.js and TypeScript setup and handles email sign-up, login, and sessions</span></li>
+        <li class="tech"><b>Vercel</b><span>Public URL for the audience.</span></li>
+      </ul>
+      <p>We used Next.js in Module 3, so we could start fast. This time we use its server side too: a proxy for the APIs and keys that don´t reach the browser.</p>
+    </section>
+
+    <!-- ============ DESIGN ============ -->
+    <section class="slide slide-divider" data-section="design" data-title="Design">
+      <p class="eyebrow">Part 2</p>
+      <h2 class="mega"><span>Design</span></h2>
+      <p class="sticker">Diverge to understand. Converge to decide.</p>
+    </section>
+
+    <section class="slide" data-section="design" data-title="Design sprint">
+      <p class="eyebrow">Design sprint</p>
+      <h2 class="headline">The double diamond, in FigJam.</h2>
+      <div class="diamond" id="diamond">
+        <button type="button" class="d-phase" data-phase="0"><b>Discover</b><small>10–13 Nov</small></button>
+        <button type="button" class="d-phase" data-phase="1"><b>Define</b><small>13 Nov</small></button>
+        <button type="button" class="d-phase" data-phase="2"><b>Develop</b><small>14–19 Nov</small></button>
+        <button type="button" class="d-phase" data-phase="3"><b>Deliver</b><small>20 Nov – 4 Dec</small></button>
+      </div>
+      <div class="phase-detail paper" id="phase-detail" aria-live="polite">
+        <h3>Discover</h3>
+        <p>Understand · expert interviews · voice of the customer · user research highlights.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-section="design" data-title="User research">
+      <p class="eyebrow">User research</p>
+      <h2 class="headline">We talked to real people.</h2>
+      <dl class="stats">
+        <div><dt>Interviews</dt><dd>6</dd></div>
+        <div><dt> Who</dt><dd>2 tourists, 2 foreign residents, 1 local, 1 event organizer</dd></div>
+        <div><dt>Minutes each</dt><dd>15-20'</dd></div>
+      </dl>
+      <div class="quotes">
+        <blockquote class="quote">“When looking for things to do on my own, I wouldn’t know where to start.” (solo traveler)</blockquote>
+        <blockquote class="quote quote-alt">“It’s a tedious process, spread across many platforms.” (foreign resident)</blockquote>
+      </div>
+      <p class="rule">Rule from AGENTS.md: AI may sort our notes, it never invents interviews, answers or users.</p>
+    </section>
+
+    <section class="slide" data-section="design" data-title="Discoveries">
+      <p class="eyebrow">Discoveries</p>
+      <h2 class="headline">What we learned changed what we built.</h2>
+      <div class="hmw" data-reveal>
+        <article class="paper tilt-l"><h3>We learned…</h3><p>Events are spread across many platforms, and nobody knew where to start.</p><p class="arrow-to">→ so we built one place with all the small local events</p></article>
+        <article class="paper"><h3>We learned…</h3><p>People want events that match their own interests, and to know what to expect before going.</p><p class="arrow-to">→ so we built filters and event details</p></article>
+        <article class="paper tilt-r"><h3>How might we…</h3><ol class="hmw-list"><li>help people find any kind of event in the city based on their preferences?</li><li>help bring all of the city’s events together in one app or website?</li><li>help organisers get the widest possible reach for their events?</li></ol></article>
+      </div>
+    </section>
+
+
+    <section class="slide" data-section="design" data-title="Mobile first">
+      <p class="eyebrow">Mobile first</p>
+      <h2 class="headline">Designed for the phone, then stretched.</h2>
+      <div class="devices">
+        <div class="device device-phone" aria-hidden="true"><div class="screen"><span class="s-hero"></span><span class="s-card"></span><span class="s-card"></span></div></div>
+        <div class="device device-tablet" aria-hidden="true"><div class="screen"><span class="s-hero"></span><span class="s-card"></span><span class="s-card"></span><span class="s-card"></span></div></div>
+        <div class="device device-desktop" aria-hidden="true"><div class="screen"><span class="s-hero"></span><span class="s-card"></span><span class="s-card"></span><span class="s-card"></span><span class="s-card"></span></div></div>
+      </div>
+      <p class="lead">Fluid type with <code>clamp()</code> and container queries, so the hero, search and cards keep their shape from 320px to 1440px.</p>
+    </section>
+
+    <section class="slide" data-section="design" data-title="Style guide">
+      <p class="eyebrow">Style guide &amp; smart components</p>
+      <h2 class="headline">Our tokens, with live contrast.</h2>
+      <div class="swatches" id="swatches" role="list"></div>
+      <p class="swatch-detail" id="swatch-detail" aria-live="polite">Pick a colour to check it against ink and paper (WCAG AA needs 4.5:1 for text).</p>
+      <div class="type-row">
+        <span class="type-bebas">Bebas Neue</span>
+        <span class="type-marker">Permanent Marker</span>
+        <span class="type-grotesk">Space Grotesk</span>
+      </div>
+    </section>
+
+    <section class="slide" data-section="design" data-title="Accessible design">
+      <p class="eyebrow">Accessible design</p>
+      <h2 class="headline">AA in Stark, annotated for developers.</h2>
+      <ul class="checks" data-checklist="a11y-design">
+        <li><button type="button">Contrast AA</button></li>
+        <li><button type="button">Type size AA</button></li>
+        <li><button type="button">Touch targets ≥ 44px</button></li>
+        <li><button type="button">Alt text annotated</button></li>
+        <li><button type="button">Focus order annotated</button></li>
+        <li><button type="button">Headings &amp; landmarks annotated</button></li>
+      </ul>
+      <p class="paper">In Figma we checked the accessibility of the design and annotated it for developers. <b>(Luna)</b></p>
+    </section>
+
+    <section class="slide" data-section="design" data-title="Hi-fi prototype">
+      <p class="eyebrow">Hi-fi prototype</p>
+      <h2 class="headline">Built only from component instances.</h2>
+      <div class="split">
+        <div class="stack">
+          <p class="lead">19 frames in the clickable home flow, 17 connected pop-ups: visitor login, sign-up, event details, organizer studio.</p>
+          <a class="btn btn-big" href="https://www.figma.com/design/0ZfEoeNEbyz8MEEfvsIhoV/GROUP-M4" target="_blank" rel="noopener">Open the Figma file ↗</a>
+        </div>
+        <figure class="event-card tilt-r" aria-label="Example event card from the design">
+          <div class="ec-media">
+            <img src="img/clay-cups.jpg" alt="Clay cups workshop">
+            <span class="ec-date"><b>05</b><small>FRI</small></span>
+            <span class="ec-cat">Workshop</span>
+          </div>
+          <figcaption><b>Clay cups &amp; coffee</b><span>Beginner friendly · Come alone</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PROGRAMMING ============ -->
+    <section class="slide slide-divider slide-blue" data-section="code" data-title="Programming">
+      <p class="eyebrow">Part 3</p>
+      <h2 class="mega"><span>Programming</span></h2>
+      <p class="sticker">Built with AI. Owned line by line.</p>
+    </section>
+
+    <section class="slide" data-section="code" data-title="Connecting the data">
+      <p class="eyebrow">Connecting the data</p>
+      <h2 class="headline">Three sources, one answer.</h2>
+      <div class="arch" id="arch">
+        <button type="button" class="node node-phone" data-node="phone">Phone<small>browser</small></button>
+        <button type="button" class="node node-server" data-node="server">Next.js server<small>proxy · keys</small></button>
+        <button type="button" class="node node-api" data-node="events">Events<small>Supabase</small></button>
+        <button type="button" class="node node-api" data-node="straeto">Strætó<small>bus API · planned</small></button>
+        <button type="button" class="node node-api" data-node="weather">Weather<small>Open-Meteo</small></button>
+        <button type="button" class="node node-mcp" data-node="mcp">MCP server<small>read-only · planned</small></button>
+      </div>
+      <p class="arch-detail paper" id="arch-detail" aria-live="polite">Pick a box to see what it does.</p>
+    </section>
+
+    <section class="slide" data-section="code" data-title="Loading, errors &amp; keys">
+      <p class="eyebrow">Loading, errors &amp; keys</p>
+      <h2 class="headline">Every state has a design.</h2>
+      <div class="split">
+        <div class="state-demo" id="state-demo" aria-live="polite"></div>
+        <div class="stack">
+          <div class="segmented" role="radiogroup" aria-label="Card state">
+            <button type="button" role="radio" aria-checked="true" data-state="ready">Ready</button>
+            <button type="button" role="radio" aria-checked="false" data-state="loading">Loading</button>
+            <button type="button" role="radio" aria-checked="false" data-state="empty">Empty</button>
+            <button type="button" role="radio" aria-checked="false" data-state="error">Error</button>
+          </div>
+          <ul class="bullets">
+            <li>API keys live in <code>.env</code> on the server, never in the browser bundle.</li>
+            <li>CORS-blocked APIs go through our own Next.js route.</li>
+            <li>Rate limits: the server keeps each day's forecast for an hour (<code>'use cache'</code>), so 100 visitors cause one request to the weather API.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-section="code" data-title="Component library">
+      <p class="eyebrow">Component library</p>
+      <h2 class="headline">Figma components → React components.</h2>
+      <table class="map">
+        <caption class="visually-hidden">Figma components and their React counterparts</caption>
+        <thead><tr><th scope="col">Figma</th><th scope="col">Code</th><th scope="col">Props</th></tr></thead>
+        <tbody>
+          <tr><td>Header</td><td><code>organisms/Header</code></td><td><code>links, loginHref, listEventHref</code></td></tr>
+          <tr><td>Event card</td><td><code>organisms/EventCard</code></td><td><code>EventCardData</code></td></tr>
+          <tr><td>Event search</td><td><code>organisms/EventSearch</code></td><td>—</td></tr>
+          <tr><td>Hero</td><td><code>organisms/HomeHero</code></td><td>—</td></tr>
+          <tr><td>City story</td><td><code>organisms/CityStory</code></td><td>—</td></tr>
+          <tr><td>Pop-up</td><td><code>components/Popup</code></td><td>—</td></tr>
+          <tr><td>Footer</td><td><code>organisms/Footer</code></td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="paper">In Figma we made the component library; the code uses the same components. <b>(Luna)</b></p>
+    </section>
+
+    <section class="slide" data-section="code" data-title="Accessible build">
+      <p class="eyebrow">Accessible build</p>
+      <h2 class="headline">Unplug the mouse.</h2>
+      <div class="keys" aria-hidden="true">
+        <kbd>Tab</kbd><kbd>Shift</kbd><kbd>Enter</kbd><kbd>Space</kbd><kbd>Esc</kbd>
+      </div>
+      <ul class="checks" data-checklist="a11y-build">
+        <li><button type="button">Semantic HTML &amp; landmarks</button></li>
+        <li><button type="button">Every control has a name</button></li>
+        <li><button type="button">Focus is always visible</button></li>
+        <li><button type="button">Main flow keyboard only, live</button></li>
+        <li><button type="button">Keyboard test in CI</button></li>
+        <li><button type="button">axe scan in CI</button></li>
+      </ul>
+    </section>
+
+    <section class="slide" data-section="code" data-title="Team harness">
+      <p class="eyebrow">Team harness</p>
+      <h2 class="headline">What we taught our agent.</h2>
+      <div class="split">
+        <pre class="code" aria-label="Excerpt from AGENTS.md"><code><span class="c-h">## Rules</span>
+- Write all code in TypeScript.
+- Never commit to `main`.
+- Everything must work with the
+  keyboard only.
+- Never invent events, users or
+  interview answers.</code></pre>
+        <div class="stack">
+          <ul class="checks" data-checklist="harness">
+            <li><button type="button">AGENTS.md</button></li>
+            <li><button type="button">Design-system skill</button></li>
+            <li><button type="button">Tests (Vitest)</button></li>
+            <li><button type="button">CI on every PR</button></li>
+          </ul>
+          <p class="paper"><b>When the agent was wrong:</b> its first keyboard test stopped halfway, because the header and footer have links with the same names. We caught it by running the test, and now every element gets a number.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-section="code" data-title="Code explanations">
+      <p class="eyebrow">Code explanation pages</p>
+      <h2 class="headline">One complex piece each.</h2>
+      <ul class="people">
+        <li><a class="person" href="../report/aretha.html">Aretha<small>Tests &amp; CI</small></a></li>
+        <li><a class="person todo" data-todo="report/liubov.html" href="../report/index.html">Liubov<small>topic?</small></a></li>
+        <li><a class="person todo" data-todo="report/luna.html" href="../report/index.html">Luna<small>topic?</small></a></li>
+        <li><a class="person todo" data-todo="report/kristofer.html" href="../report/index.html">Kristófer<small>topic?</small></a></li>
+      </ul>
+      <p class="lead">All linked from the AI report at <code>report/index.html</code>: Try it · The problem · Decision log · What the AI got wrong · Code explanations · How we used AI.</p>
+    </section>
+
+    <section class="slide" data-section="code" data-title="Live coding">
+      <p class="eyebrow">Live coding</p>
+      <h2 class="headline">Let's build it again, live.</h2>
+      <div class="split">
+        <div class="stack">
+          <p class="lead">A new test, live: the KOMA logo in the footer must take you home.</p>
+          <ol class="bullets">
+            <li>What must be true? The logo links to <code>/</code></li>
+            <li>Write the test</li>
+            <li>Break the code: red ✗</li>
+            <li>Fix it: green ✓</li>
+          </ol>
+        </div>
+        <div class="countdown" id="countdown">
+          <p class="countdown-clock" id="countdown-clock" role="timer" aria-live="off">05:00</p>
+          <div class="countdown-buttons">
+            <button type="button" class="btn" id="countdown-start">Start</button>
+            <button type="button" class="btn btn-ghost" id="countdown-reset">Reset</button>
+          </div>
+          <label class="countdown-label">Minutes <input type="number" id="countdown-minutes" min="1" max="20" value="5"></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-section="code" data-title="GitHub">
+      <p class="eyebrow">GH — branches, commits &amp; reviews</p>
+      <h2 class="headline">A human reviews every PR. The agent's too.</h2>
+      <div class="gitgraph" aria-label="Simplified branch history">
+        <div class="lane lane-main"><span>main</span></div>
+        <div class="lane lane-feature" style="--start:12%;--end:40%"><span>feature/header-footer</span></div>
+        <div class="lane lane-feature lane-b" style="--start:36%;--end:58%"><span>refactor/shared-component-structure</span></div>
+        <div class="lane lane-feature lane-c" style="--start:56%;--end:96%"><span>feature/homepage</span></div>
+      </div>
+      <p class="paper">Rule on <code>main</code>: no pull request is merged without a teammate's approval and green automatic checks (lint, tests, build, accessibility).</p>
+    </section>
+
+    <!-- ============ Q&A ============ -->
+    <section class="slide slide-title slide-qa" data-section="qa" data-title="Questions">
+      <div class="title-copy">
+        <p class="eyebrow">Part 4</p>
+        <h2 class="mega"><span>Questions?</span></h2>
+        <p class="sticker">Takk fyrir! Come alone — you won't stay alone.</p>
+      </div>
+      <div class="qr-card qr-small">
+        <div id="qr-end" class="qr" role="img" aria-label="QR code for the live KOMA app"></div>
+        <p class="qr-url" id="qr-url-end">—</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <button type="button" class="ctl" id="prev" aria-label="Previous slide">←</button>
+    <p class="counter" id="counter" aria-live="polite">1 / 1</p>
+    <button type="button" class="ctl" id="next" aria-label="Next slide">→</button>
+    <span class="ctl-spacer"></span>
+    <button type="button" class="ctl ctl-text" id="todo-toggle" aria-pressed="false" title="Highlight what still needs filling in (R)">To fill <span id="todo-count" class="badge">0</span></button>
+    <button type="button" class="ctl ctl-text" id="overview-toggle" aria-pressed="false" title="All slides (O)">Overview</button>
+    <button type="button" class="ctl" id="fullscreen" aria-label="Full screen" title="Full screen (F)">⤢</button>
+  </footer>
+
+  <div class="overview" id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="overview-title">
+    <div class="overview-head">
+      <h2 id="overview-title">All slides</h2>
+      <button type="button" class="ctl" id="overview-close" aria-label="Close overview">✕</button>
+    </div>
+    <ol class="overview-grid" id="overview-grid"></ol>
+  </div>
+</body>
+</html>

@@ -624,12 +624,12 @@ for (const list of $$<HTMLElement>("[data-checklist]")) {
 
 (() => {
   const descriptions: Record<string, string> = {
-    phone: "The visitor's phone. It only ever talks to our own server — no API keys in the browser.",
-    server: "Next.js route handlers: proxy for CORS-blocked APIs, keeps keys in .env, types every response.",
-    events: "Supabase: sign-up, login and the organisations' events. Sign-in is built; the events table is next (issues #25, #33).",
-    straeto: "Planned: Strætó route to the event and the last bus home — the reason people dare to go alone. (issue #27)",
-    weather: "Open-Meteo: weather in Reykjavík when the event starts. Our server asks for it and keeps it for an hour, so nobody is surprised at the bus stop. (issue #28)",
-    mcp: "Planned: an existing read-only MCP server, so an AI assistant can look up events with only the permissions it needs. Our teachers asked us to use one before building our own. (issues #2, #36)",
+    phone: "The visitor's phone. It only ever talks to our own server, never to the APIs directly.",
+    server: "Our Next.js route /api/weather combines the two APIs: venue → coordinates → weather at that place and time. It checks every request and caches the answers.",
+    places: "OpenStreetMap (Nominatim), API 1: finds where the venue is, e.g. Harpa. Free, no key. Cached for days, as its usage rules ask.",
+    weather: "Open-Meteo, API 2: the weather at that exact place when the event starts. Free, no key. Cached for an hour, so 100 visitors make one request.",
+    events: "Supabase: sign-up, login and sessions (#63). Events are still saved in the browser; a Supabase events table is the next step (#25).",
+    mcp: "Planned: Supabase's read-only MCP server, so an AI assistant could answer 'find me a free event tonight'. We did not get access to the Supabase project in time (#36).",
   };
   const nodes = $$<HTMLButtonElement>("#arch .node");
   const detail = $<HTMLElement>("#arch-detail");

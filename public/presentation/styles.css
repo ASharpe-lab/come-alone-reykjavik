@@ -347,17 +347,17 @@ body:not(.show-todo) .todo-note { display: none; }
 .arch {
   display: grid; gap: 14px;
   grid-template-columns: repeat(2, 1fr);
-  grid-template-areas: "phone server" "events straeto" "weather mcp";
+  grid-template-areas: "phone server" "places weather" "events mcp";
 }
 @media (min-width: 800px) {
-  .arch { grid-template-columns: 1fr 1.2fr 1fr 1fr; grid-template-areas: "phone server events straeto" "phone server weather mcp"; }
+  .arch { grid-template-columns: 1fr 1.2fr 1fr 1fr; grid-template-areas: "phone server places weather" "phone server events mcp"; }
 }
 .node { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 14px; border: var(--border); box-shadow: 4px 4px 0 var(--color-ink); font-family: var(--font-headline); font-size: 1.6em; line-height: 1; text-align: left; background: var(--color-paper); }
 .node small { font-family: var(--font-body); font-size: 0.45em; font-weight: 700; text-transform: uppercase; }
 .node-phone { grid-area: phone; background: var(--color-yellow); }
 .node-server { grid-area: server; background: var(--color-blue); color: var(--color-paper); }
 .node[data-node="events"] { grid-area: events; }
-.node[data-node="straeto"] { grid-area: straeto; }
+.node[data-node="places"] { grid-area: places; }
 .node[data-node="weather"] { grid-area: weather; }
 .node-mcp { grid-area: mcp; background: var(--color-accent); }
 .node[aria-pressed="true"] { outline: 4px solid var(--color-orange); outline-offset: 3px; }

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOMA AI report</title>
+  <meta name="description" content="How the Come Alone Reykjavík team built KOMA and how we used AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <p class="muted">Vefskólinn · Module 4 · Come Alone Reykjavík (KOMA)</p>
+    <h1>AI report</h1>
+    <p class="lead">What we built, the decisions we made, and exactly where AI helped and where it got things wrong. Every entry is reviewed by a team member.</p>
+    <nav aria-label="Report sections">
+      <ul>
+        <li><a href="#try-it">Try it</a></li>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#decisions">Decision log</a></li>
+        <li><a href="#ai-wrong">What the AI got wrong</a></li>
+        <li><a href="#code">Code explanations</a></li>
+        <li><a href="#how">How we used AI</a></li>
+        <li><a href="#notes">Daily notes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="try-it">
+      <h2 id="try-it">Try it</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>The app</h3>
+          <p><a href="https://come-alone-reykjavik.vercel.app/">come-alone-reykjavik.vercel.app</a></p>
+          <p class="muted">Deployed on Vercel from the <code>main</code> branch (issue #29).</p>
+        </article>
+        <article class="card">
+          <h3>The code</h3>
+          <p><a href="https://github.com/ASharpe-lab/come-alone-reykjavik">github.com/ASharpe-lab/come-alone-reykjavik</a></p>
+          <p class="muted">Issues, pull requests and reviews are all public.</p>
+        </article>
+        <article class="card">
+          <h3>The presentation</h3>
+          <p><a href="../presentation/">Open the slides</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">The problem</h2>
+      <article class="card">
+        <h3>Problem statement</h3>
+        <p>Finding events in Iceland is difficult because they are spread across many different platforms, and none of them lets people filter by what they actually like.</p>
+      </article>
+      <article class="card">
+        <h3>Organiser side (working version, issue #6)</h3>
+        <p>Small local organisations in Reykjavík need a simple way to publish and update their events in one structured place, because information shared across social media is often difficult for people to find and compare.</p>
+      </article>
+      <article class="card">
+        <h3>Who we interviewed (issue #9)</h3>
+        <p>2 tourists, 2 foreign residents, 1 local and 1 event organiser.</p>
+      </article>
+      <p class="todo">Key findings and “How might we” questions from the interviews (Research coordinator).</p>
+    </section>
+
+    <section aria-labelledby="decisions">
+      <h2 id="decisions">Decision log</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="muted" style="caption-side: bottom; text-align: left; padding: 8px 12px;">Each decision links to the GitHub issue where it was made.</caption>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Issue</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>16 Nov</td><td>Teachers approved our own idea. For MCP we use an existing server and only build one if none fits.</td><td>Clarified with the teachers.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/2">#2</a></td></tr>
+            <tr><td>16 Nov</td><td>Team rules and AI rules written in <code>AGENTS.md</code> and this report.</td><td>So every member (and every AI tool) follows the same rules.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/4">#4</a>, <a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/5">#5</a></td></tr>
+            <tr><td>Nov</td><td>Supabase Auth for sign-up, login and sessions.</td><td>Works with our Next.js and TypeScript setup and let us start without waiting for the event API.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/12">#12</a></td></tr>
+            <tr><td>Nov</td><td>Pages chosen by vote after Crazy 8s sketching.</td><td>Everyone sketched alone first; the decider breaks ties.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/13">#13</a></td></tr>
+            <tr><td>1 Dec</td><td>Deploy on Vercel; production builds from <code>main</code>, every PR gets a preview URL.</td><td>A public URL for the audience and for user tests.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/29">#29</a></td></tr>
+            <tr><td>1 Dec</td><td><code>main</code> is protected: a PR with one approval and a green CI (lint, tests, build) before merging.</td><td>Nothing broken reaches the live site.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/22">#22</a></td></tr>
+            <tr><td>3 Dec</td><td>Automatic accessibility checks in CI: axe scan and keyboard test.</td><td><code>AGENTS.md</code>: everything must work with the keyboard only.</td><td><a href="https://github.com/ASharpe-lab/come-alone-reykjavik/issues/37">#37</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="todo" style="margin-top: 20px;">Add design and product decisions from FigJam (each owner).</p>
+    </section>
+
+    <section aria-labelledby="ai-wrong">
+      <h2 id="ai-wrong">What the AI got wrong</h2>
+      <p>Real mistakes from our sessions, and how we caught them.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>An unneeded plugin</h3>
+          <p>Claude added <code>vite-tsconfig-paths</code> to the test setup. Vite itself warned that it is no longer needed. We removed it and used the built-in <code>resolve.tsconfigPaths</code> option.</p>
+          <p class="muted">Caught by: the tool's own warning. Aretha.</p>
+        </article>
+        <article class="card">
+          <h3>A version conflict</h3>
+          <p>Installing Vitest failed (<code>ERESOLVE</code>) because it needs a newer <code>@types/node</code>. We updated it to version 24 to match our Node.js.</p>
+          <p class="muted">Caught by: npm. Aretha.</p>
+        </article>
+        <article class="card">
+          <h3>The wrong link</h3>
+          <p>Claude gave a link to the read-only view of our branch rules instead of the settings page, so the option could not be found. It was corrected to the settings link.</p>
+          <p class="muted">Caught by: Aretha.</p>
+        </article>
+        <article class="card">
+          <h3>A test that stopped too early</h3>
+          <p>The first keyboard test stopped halfway because the header and footer have links with the same names. It now tells elements apart by their position on the page.</p>
+          <p class="muted">Caught by: running the test. Aretha.</p>
+        </article>
+      </div>
+      <p class="todo">Add the mistakes from your own AI sessions (each member).</p>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code">Code explanations</h2>
+      <p>One interactive page per student about a complex part of their own code (issue #41).</p>
+      <ul>
+        <li><a href="aretha.html">Aretha — tests, CI and automatic accessibility checks</a></li>
+      </ul>
+      <p class="todo">Liubov, Luna and Kristófer: add your page here (<code>public/report/&lt;name&gt;.html</code>).</p>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How we used AI</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>AI may</h3>
+          <ul>
+            <li>draft and improve interview questions;</li>
+            <li>translate and organise real interview notes;</li>
+            <li>identify possible themes for the team to verify;</li>
+            <li>explain code and suggest implementation approaches;</li>
+            <li>assist with documentation and testing.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>AI must not</h3>
+          <ul>
+            <li>invent participants, interviews, answers, quotes, events or users;</li>
+            <li>present assumptions as research findings;</li>
+            <li>replace interviews or usability testing;</li>
+            <li>make final product decisions without team review.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 style="margin-top: 32px;">Usage log</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Who</th><th scope="col">Task</th><th scope="col">Tool</th><th scope="col">What AI did</th><th scope="col">What we verified or changed</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>30 Nov – 1 Dec</td><td>Aretha</td><td>Presentation (#42)</td><td>Claude Code</td><td>Built the interactive slide deck from our outline and the app's design tokens.</td><td>All content written or checked by Aretha; timer and notes removed at her request. Real interview quotes only.</td></tr>
+            <tr><td>1 Dec</td><td>Aretha</td><td>Tests and CI (#22)</td><td>Claude Code</td><td>Set up Vitest, first tests for Header, Footer and homepage, and the GitHub Actions workflow.</td><td>Aretha ran each step, read the tests and opened the PR (#62). Waiting for a teammate's review.</td></tr>
+            <tr><td>1 Dec</td><td>Aretha</td><td>Deploy (#29), QR code (#44)</td><td>Claude Code</td><td>Explained the Vercel setup step by step; made the QR code use the live URL.</td><td>Aretha created the project in Vercel herself and checked the live site.</td></tr>
+            <tr><td>3 Dec</td><td>Aretha</td><td>Accessibility in CI (#37)</td><td>Claude Code</td><td>Wrote the axe scan and keyboard test with Playwright and added them to CI.</td><td>Tests were broken on purpose (no focus outline, image without alt) to check they fail. PR #65, waiting for review.</td></tr>
+            <tr><td>3 Dec</td><td>Aretha</td><td>This report (#40)</td><td>Claude Code</td><td>Built this page from <code>AI_REPORT.md</code> and our GitHub issues.</td><td>Every fact comes from a linked issue or PR. Parts only teammates know are marked “TO FILL”.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="todo" style="margin-top: 20px;">Add your own rows (Liubov, Luna, Kristófer): date, task, tool, what AI did, what you verified.</p>
+    </section>
+
+    <section aria-labelledby="notes">
+      <h2 id="notes">Daily notes</h2>
+      <p class="todo">Link every daily notes page (Done / Next / Blocked).</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">Come Alone Reykjavík · Vefskólinn 2026</p>
+  </footer>
+</body>
+</html>

@@ -1,7 +1,16 @@
 import Image from "next/image";
+import { Space_Grotesk } from "next/font/google";
 import Link from "next/link";
+
+import HeaderAccount from "./HeaderAccount";
 import LoginModal from "@/components/organisms/LoginModal/LoginModal";
 import styles from "./Header.module.css";
+
+const headerFont = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-header",
+});
 
 export type HeaderLink = {
   label: string;
@@ -10,14 +19,17 @@ export type HeaderLink = {
 
 type HeaderProps = {
   links: HeaderLink[];
+  loginHref?: string;
   listEventHref?: string;
 };
 
-export default function Header({ links, listEventHref }: HeaderProps) {
+export default function Header({ links, loginHref, listEventHref }: HeaderProps) {
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${headerFont.variable}`}>
       <Link className={styles.brand} href="/" aria-label="KOMA home">
-        <Image src="/koma-mark.svg" alt="" width={53} height={50} priority />
+        <span className={styles.mark}>
+          <Image src="/koma-mark.svg" alt="" width={53} height={50} loading="eager" />
+        </span>
         <span>KOMA</span>
       </Link>
 
@@ -27,6 +39,7 @@ export default function Header({ links, listEventHref }: HeaderProps) {
             {link.label}
           </Link>
         ))}
+        <HeaderAccount loginHref={loginHref} listEventHref={listEventHref} />
         <LoginModal />
         {listEventHref && (
           <Link className={styles.actionLink} href={listEventHref}>

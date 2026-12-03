@@ -1,0 +1,23 @@
+.dropdown {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.menu {
+  position: fixed;
+  z-index: 3;
+  padding: 4px;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  color: var(--color-ink);
+}
+
+.anchored {
+  position: relative;
+}
+
+.anchored .menu {
+  position: absolute;
+}

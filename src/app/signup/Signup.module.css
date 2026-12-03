@@ -1,0 +1,8 @@
+.main {
+  width: min(100% - 2rem, 28rem);
+  margin: 3rem auto;
+}
+
+.main h1 {
+  margin-bottom: 1.5rem;
+}

@@ -1,8 +1,5 @@
 import { cacheLife } from "next/cache";
 
-// All KOMA events are in Reykjavík, so we use the city's coordinates.
-const REYKJAVIK = { latitude: 64.1466, longitude: -21.9426 };
-
 // Open-Meteo gives a forecast for today and the next 15 days.
 export const FORECAST_DAYS = 16;
 
@@ -54,18 +51,19 @@ export function parseWeatherQuery(
 }
 
 /**
- * Gets the hourly forecast for one day from Open-Meteo (free, no API key).
+ * Gets the hourly forecast for one day and one place from Open-Meteo (free, no API key).
  * 'use cache' keeps the answer for about an hour, so many visitors looking at
- * events on the same day only cause one request: this protects us from rate limits.
+ * events on the same day and place only cause one request: this protects us from rate limits.
  */
-export async function getDayForecast(date: string): Promise<OpenMeteoDay> {
+export async function getDayForecast(date: string, latitude: number, longitude: number): Promise<OpenMeteoDay> {
   "use cache";
   cacheLife("hours");
 
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.search = new URLSearchParams({
-    latitude: String(REYKJAVIK.latitude),
-    longitude: String(REYKJAVIK.longitude),
+    // Two decimals is about 1 km: close enough for the weather, and nearby venues share the cache.
+    latitude: latitude.toFixed(2),
+    longitude: longitude.toFixed(2),
     hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m",
     wind_speed_unit: "ms",
     timezone: "Atlantic/Reykjavik",

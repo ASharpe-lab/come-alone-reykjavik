@@ -15,6 +15,7 @@ type EventDetailsData = {
   dateLabel: string;
   startDate?: string;
   schedule?: string;
+  venue?: string;
   category?: string;
   metadata: { label: string; value: string; icon?: string }[];
   tags?: string[];
@@ -102,7 +103,7 @@ export function EventDetailsDialog({ id, event, actions, allowPaidGoing = false,
             ))}
           </dl>
           {event.description && <p className={styles.detailsDescription}>{event.description}</p>}
-          {event.schedule && <EventWeather date={event.startDate} schedule={event.schedule} />}
+          {event.schedule && <EventWeather date={event.startDate} schedule={event.schedule} venue={event.venue} />}
           {event.tags && event.tags.length > 0 && (
             <ul className={styles.tags} aria-label="Event tags">
               {event.tags.map((tag) => <li key={tag}>{tag}</li>)}

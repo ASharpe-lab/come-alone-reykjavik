@@ -206,9 +206,9 @@
       <p class="eyebrow">Discoveries</p>
       <h2 class="headline">What we learned changed what we built.</h2>
       <div class="hmw" data-reveal>
-        <article class="paper tilt-l"><h3>We learned…</h3><p class="todo" data-todo="Finding 1 (issue #9)">Finding 1</p><p class="arrow-to">→ so we built <span class="todo" data-todo="Feature">feature</span></p></article>
-        <article class="paper"><h3>We learned…</h3><p class="todo" data-todo="Finding 2">Finding 2</p><p class="arrow-to">→ so we built <span class="todo" data-todo="Feature">feature</span></p></article>
-        <article class="paper tilt-r"><h3>How might we…</h3><p class="todo" data-todo="Winning HMW question">The HMW question we voted for.</p></article>
+        <article class="paper tilt-l"><h3>We learned…</h3><p>Events are spread across many platforms, and nobody knew where to start.</p><p class="arrow-to">→ so we built one place with all the small local events</p></article>
+        <article class="paper"><h3>We learned…</h3><p>People want events that match their own interests, and to know what to expect before going.</p><p class="arrow-to">→ so we built filters and event details</p></article>
+        <article class="paper tilt-r"><h3>How might we…</h3><p>help people find any kind of event in the city based on their preferences?</p></article>
       </div>
     </section>
 
@@ -291,10 +291,10 @@
       <div class="arch" id="arch">
         <button type="button" class="node node-phone" data-node="phone">Phone<small>browser</small></button>
         <button type="button" class="node node-server" data-node="server">Next.js server<small>proxy · keys</small></button>
-        <button type="button" class="node node-api todo" data-todo="Issue #10/#26" data-node="events">Events<small>database</small></button>
-        <button type="button" class="node node-api todo" data-todo="Issue #11/#27" data-node="straeto">Strætó<small>bus API</small></button>
-        <button type="button" class="node node-api todo" data-todo="Issue #28" data-node="weather">Weather<small>API</small></button>
-        <button type="button" class="node node-mcp todo" data-todo="Issue #36" data-node="mcp">MCP server<small>read-only</small></button>
+        <button type="button" class="node node-api" data-node="events">Events<small>Supabase</small></button>
+        <button type="button" class="node node-api" data-node="straeto">Strætó<small>bus API · planned</small></button>
+        <button type="button" class="node node-api" data-node="weather">Weather<small>API · planned</small></button>
+        <button type="button" class="node node-mcp" data-node="mcp">MCP server<small>read-only · planned</small></button>
       </div>
       <p class="arch-detail paper" id="arch-detail" aria-live="polite">Pick a box to see what it does.</p>
     </section>
@@ -314,7 +314,7 @@
           <ul class="bullets">
             <li>API keys live in <code>.env</code> on the server, never in the browser bundle.</li>
             <li>CORS-blocked APIs go through our own Next.js route.</li>
-            <li class="todo" data-todo="Rate limits: cache? retry?">Rate limits: how do we handle them?</li>
+            <li>Rate limits (planned): the server keeps recent answers for a few minutes, so each API is called less often.</li>
           </ul>
         </div>
       </div>
@@ -395,12 +395,12 @@
       <h2 class="headline">Let's build it again, live.</h2>
       <div class="split">
         <div class="stack">
-          <p class="lead todo" data-todo="Pick the live-coding piece (issue #43)">What we will rebuild, and why it is hard.</p>
+          <p class="lead">A new test, live: the KOMA logo in the footer must take you home.</p>
           <ol class="bullets">
-            <li>The problem in one sentence</li>
-            <li>Types first</li>
-            <li>The happy path</li>
-            <li>Loading, empty, error</li>
+            <li>What must be true? The logo links to <code>/</code></li>
+            <li>Write the test</li>
+            <li>Break the code: red ✗</li>
+            <li>Fix it: green ✓</li>
           </ol>
         </div>
         <div class="countdown" id="countdown">

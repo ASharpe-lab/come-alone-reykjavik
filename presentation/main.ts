@@ -624,10 +624,10 @@ for (const list of $$<HTMLElement>("[data-checklist]")) {
   const descriptions: Record<string, string> = {
     phone: "The visitor's phone. It only ever talks to our own server — no API keys in the browser.",
     server: "Next.js route handlers: proxy for CORS-blocked APIs, keeps keys in .env, types every response.",
-    events: "Events published by organisations through our CMS. Which database? (issue #12)",
-    straeto: "Strætó: route to the event and the last bus home — the reason people dare to go alone. (issue #27)",
-    weather: "Weather at the event time, so nobody is surprised at the bus stop. (issue #28)",
-    mcp: "Read-only MCP server: lets an AI assistant look up events, with only the permissions it needs. (issue #36)",
+    events: "Supabase: sign-up, login and the organisations' events. Sign-in is built; the events table is next (issues #25, #33).",
+    straeto: "Planned: Strætó route to the event and the last bus home — the reason people dare to go alone. (issue #27)",
+    weather: "Planned: weather at the event time, so nobody is surprised at the bus stop. (issue #28)",
+    mcp: "Planned: an existing read-only MCP server, so an AI assistant can look up events with only the permissions it needs. Our teachers asked us to use one before building our own. (issues #2, #36)",
   };
   const nodes = $$<HTMLButtonElement>("#arch .node");
   const detail = $<HTMLElement>("#arch-detail");

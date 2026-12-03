@@ -460,3 +460,7 @@ kbd { display: inline-block; padding: 6px 14px; border: var(--border); border-bo
   .deck { position: static; }
   .slide { position: relative; opacity: 1; visibility: visible; transform: none; min-height: 100vh; break-after: page; }
 }
+
+/* The three "How might we" questions on the Discoveries slide. */
+.hmw-list { margin: 0; padding-left: 1.2em; font-size: 0.9em; }
+.hmw-list li + li { margin-top: 0.4em; }

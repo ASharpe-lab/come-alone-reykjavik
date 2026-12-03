@@ -312,3 +312,16 @@
     padding-block: 24px;
   }
 }
+
+/* Weather for the event time (issue #28) */
+.detailsWeather {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 2px solid var(--color-ink);
+  background: #fff;
+  line-height: 1.5;
+}
+
+.detailsWeatherLabel {
+  font-weight: 700;
+}

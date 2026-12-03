@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useId, useRef, type ReactNode, type Ref } from "react";
 import Popup from "@/components/Popup/Popup";
 import EventGoing from "./EventGoing";
+import EventWeather from "./EventWeather";
 import styles from "./EventCard.module.css";
 
 type EventDetailsData = {
@@ -12,6 +13,8 @@ type EventDetailsData = {
   image: string;
   imageAlt?: string;
   dateLabel: string;
+  startDate?: string;
+  schedule?: string;
   category?: string;
   metadata: { label: string; value: string; icon?: string }[];
   tags?: string[];
@@ -99,6 +102,7 @@ export function EventDetailsDialog({ id, event, actions, allowPaidGoing = false,
             ))}
           </dl>
           {event.description && <p className={styles.detailsDescription}>{event.description}</p>}
+          {event.schedule && <EventWeather date={event.startDate} schedule={event.schedule} />}
           {event.tags && event.tags.length > 0 && (
             <ul className={styles.tags} aria-label="Event tags">
               {event.tags.map((tag) => <li key={tag}>{tag}</li>)}

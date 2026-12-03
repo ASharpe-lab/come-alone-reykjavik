@@ -9,6 +9,7 @@ export default function eventDetailsData(event: EventCardData) {
     dateLabel: `${event.weekday} · ${event.day}`,
     startDate: event.startDate,
     schedule: event.schedule,
+    venue: event.venue,
     category: event.category,
     metadata: [
       { label: "Time", value: event.schedule, icon: "/featured-events/clock.svg" },

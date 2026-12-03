@@ -325,3 +325,19 @@
 .detailsWeatherLabel {
   font-weight: 700;
 }
+
+.detailsWeather a {
+  text-decoration: underline;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* Text for screen readers only, e.g. "(opens in a new tab)". */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

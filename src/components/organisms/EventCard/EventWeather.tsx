@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Place } from "@/lib/places";
 import type { Forecast } from "@/lib/weather";
+
+type WeatherAnswer = Forecast & { place: Place };
 import styles from "./EventCard.module.css";
 
 type WeatherState =
   | { status: "waiting" }
   | { status: "loading" }
-  | { status: "ready"; forecast: Forecast }
+  | { status: "ready"; forecast: WeatherAnswer }
   | { status: "past" }
   | { status: "too-far" }
   | { status: "error" };
@@ -31,10 +34,10 @@ function lastForecastDay(): string {
 }
 
 /**
- * Shows the forecast for when the event starts (issue #28).
+ * Shows the forecast for when and where the event starts (issues #28 and #31).
  * It only asks our server once the event details are opened, not for every card on the page.
  */
-export default function EventWeather({ date, schedule }: { date?: string; schedule: string }) {
+export default function EventWeather({ date, schedule, venue }: { date?: string; schedule: string; venue?: string }) {
   const [state, setState] = useState<WeatherState>({ status: "waiting" });
   const ref = useRef<HTMLDivElement>(null);
   const hour = startHour(schedule);
@@ -53,9 +56,10 @@ export default function EventWeather({ date, schedule }: { date?: string; schedu
 
       setState({ status: "loading" });
       try {
-        const response = await fetch(`/api/weather?date=${date}&hour=${hour}`);
+        const params = new URLSearchParams({ date, hour: String(hour), place: venue ?? "" });
+        const response = await fetch(`/api/weather?${params}`);
         if (!response.ok) throw new Error(String(response.status));
-        setState({ status: "ready", forecast: (await response.json()) as Forecast });
+        setState({ status: "ready", forecast: (await response.json()) as WeatherAnswer });
       } catch {
         setState({ status: "error" });
       }
@@ -66,14 +70,24 @@ export default function EventWeather({ date, schedule }: { date?: string; schedu
     observer.observe(dialog, { attributes: true, attributeFilter: ["open"] });
     load();
     return () => observer.disconnect();
-  }, [date, hour]);
+  }, [date, hour, venue]);
 
   if (!date || hour === null) return null;
 
+  const place = state.status === "ready" ? state.forecast.place : null;
+  const where = place?.found ? `at ${place.name}` : "in Reykjavík";
+
   return (
     <div className={styles.detailsWeather} ref={ref} aria-live="polite">
-      <p className={styles.detailsWeatherLabel}>Weather in Reykjavík at {String(hour).padStart(2, "0")}:00</p>
+      <p className={styles.detailsWeatherLabel}>Weather {where} at {String(hour).padStart(2, "0")}:00</p>
       <p>{message(state)}</p>
+      {place?.found && (
+        <p>
+          <a href={place.mapUrl} target="_blank" rel="noreferrer">
+            See {place.name} on the map<span className={styles.visuallyHidden}> (opens in a new tab)</span>
+          </a>
+        </p>
+      )}
     </div>
   );
 }

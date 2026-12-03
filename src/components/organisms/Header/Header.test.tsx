@@ -5,6 +5,8 @@ import Header from "./Header";
 // The login button needs the Next.js router and Supabase, so it gets its own tests.
 // Here it is replaced by an empty component so we only test the Header itself.
 vi.mock("@/components/organisms/LoginModal/LoginModal", () => ({ default: () => null }));
+// The account area (demo login, avatar) has its own logic; here we only test the Header's own links.
+vi.mock("./HeaderAccount", () => ({ default: () => null }));
 
 const links = [
   { label: "Events", href: "/#events" },

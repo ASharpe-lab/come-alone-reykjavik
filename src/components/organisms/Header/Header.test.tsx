@@ -1,6 +1,10 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import Header from "./Header";
+
+// The login button needs the Next.js router and Supabase, so it gets its own tests.
+// Here it is replaced by an empty component so we only test the Header itself.
+vi.mock("@/components/organisms/LoginModal/LoginModal", () => ({ default: () => null }));
 
 const links = [
   { label: "Events", href: "/#events" },

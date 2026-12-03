@@ -28,4 +28,4 @@ All AI output must be reviewed and verified by a team member.
 | 2026-12-03 | Accessibility in CI (#37) — Aretha | Claude Code | Wrote the axe scan and keyboard test (Playwright) and added them to CI. | Tests broken on purpose to check they fail (PR #65); waiting for review. |
 | 2026-12-03 | AI report page (#40) — Aretha | Claude Code | Built `public/report/index.html` from this file and our GitHub issues. | Every fact links to an issue or PR; teammates' parts marked "TO FILL". |
 
-The full report, with the decision log and "What the AI got wrong", is at `public/report/index.html` (`/report/` on the live site).
+The full report, with the decision log and "What the AI got wrong", is at `public/report/index.html` (`/report/index.html` on the live site).

@@ -10,8 +10,22 @@ type FocusInfo = {
   outlineVisible: boolean;
 };
 
+// Some buttons (like the login button) appear a moment after the page loads.
+// Wait until the number of links and buttons stops changing before counting them.
+async function waitForStablePage(page: Page): Promise<void> {
+  await page.waitForLoadState("networkidle");
+  let previous = -1;
+  for (let check = 0; check < 20; check++) {
+    const count = await page.locator(INTERACTIVE).count();
+    if (count === previous) return;
+    previous = count;
+    await page.waitForTimeout(250);
+  }
+}
+
 // Gives every visible interactive element a number, so two links with the same text are still told apart.
 async function numberInteractiveElements(page: Page): Promise<number> {
+  await waitForStablePage(page);
   return page.evaluate((selector) => {
     const visible = [...document.querySelectorAll<HTMLElement>(selector)].filter(
       (element) => element.offsetParent !== null || getComputedStyle(element).position === "fixed",

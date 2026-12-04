@@ -2,7 +2,13 @@ import { Suspense } from "react";
 import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import Header from "@/components/organisms/Header/Header";
 import { createClient } from "@/lib/supabase/server";
+
+const links = [
+  { label: "Events", href: "/#events" },
+  { label: "City stories", href: "/#city-stories" },
+];
 
 async function VisitorAccount() {
   await connection();
@@ -33,10 +39,13 @@ async function VisitorAccount() {
 
 export default function VisitorAccountPage() {
   return (
-    <main>
-      <Suspense fallback={<p>Loading account...</p>}>
-        <VisitorAccount />
-      </Suspense>
-    </main>
+    <>
+      <Header links={links} />
+      <main>
+        <Suspense fallback={<p>Loading account...</p>}>
+          <VisitorAccount />
+        </Suspense>
+      </main>
+    </>
   );
 }

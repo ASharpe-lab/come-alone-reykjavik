@@ -10,7 +10,7 @@ import { useOrganizerIdentity } from "@/lib/organizationProfile";
 import { useVisitorProfile } from "@/lib/useVisitorProfile";
 import styles from "./Header.module.css";
 
-export default function HeaderAccount({ loginHref, listEventHref }: { loginHref?: string; listEventHref?: string }) {
+export default function HeaderAccount({ listEventHref }: { listEventHref?: string }) {
   const role = useSyncExternalStore(subscribeToDemoSession, getActiveDemoRole, () => null);
   const { identity: organizerProfile } = useOrganizerIdentity();
   const { profile: visitorProfile } = useVisitorProfile();
@@ -38,11 +38,9 @@ export default function HeaderAccount({ loginHref, listEventHref }: { loginHref?
 
   return (
     <>
-      {loginHref && <Link className={styles.navigationLink} href={loginHref}>Log in</Link>}
-      {(!loginHref || !listEventHref) && (
+      {!listEventHref && (
         <VisitorLogin
-          triggerClassName={loginHref ? undefined : styles.navigationLink}
-          organizerTrigger={listEventHref ? undefined : { className: styles.actionLink, label: listEventLabel }}
+          organizerTrigger={{ className: styles.actionLink, label: listEventLabel }}
         />
       )}
       {listEventHref && <Link className={styles.actionLink} href={listEventHref}>{listEventLabel}</Link>}

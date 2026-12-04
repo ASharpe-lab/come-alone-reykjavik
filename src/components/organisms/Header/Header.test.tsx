@@ -1,12 +1,22 @@
 import { render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { describe, expect, test, vi } from "vitest";
 import Header from "./Header";
 
-// The login button needs the Next.js router and Supabase, so it gets its own tests.
-// Here it is replaced by an empty component so we only test the Header itself.
-vi.mock("@/components/organisms/LoginModal/LoginModal", () => ({ default: () => null }));
-// The account area (demo login, avatar) has its own logic; here we only test the Header's own links.
-vi.mock("./HeaderAccount", () => ({ default: () => null }));
+vi.mock("@/components/organisms/LoginModal/LoginModal", () => ({
+  default: () => <button type="button">Log in</button>,
+}));
+vi.mock("@/components/organisms/VisitorLogin/VisitorLogin", () => ({
+  default: ({ triggerClassName, organizerTrigger }: {
+    triggerClassName?: string;
+    organizerTrigger?: { label: ReactNode };
+  }) => (
+    <>
+      {triggerClassName && <button type="button">Log in</button>}
+      {organizerTrigger && <button type="button">{organizerTrigger.label}</button>}
+    </>
+  ),
+}));
 
 const links = [
   { label: "Events", href: "/#events" },
@@ -26,11 +36,14 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "City stories" }).getAttribute("href")).toBe("/#city-stories");
   });
 
-  test("shows the List an event link only when listEventHref is given", () => {
+  test("shows one Supabase login and preserves the organizer action", () => {
     const { rerender } = render(<Header links={links} />);
-    expect(screen.queryByRole("link", { name: /list an event/i })).toBeNull();
+    expect(screen.getAllByRole("button", { name: "Log in" })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /list an event/i })).toBeTruthy();
 
     rerender(<Header links={links} listEventHref="/organizer" />);
+    expect(screen.getAllByRole("button", { name: "Log in" })).toHaveLength(1);
     expect(screen.getByRole("link", { name: /list an event/i }).getAttribute("href")).toBe("/organizer");
+    expect(screen.getAllByRole("link", { name: /list an event/i })).toHaveLength(1);
   });
 });

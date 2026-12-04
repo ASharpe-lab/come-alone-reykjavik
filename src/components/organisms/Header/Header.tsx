@@ -19,11 +19,10 @@ export type HeaderLink = {
 
 type HeaderProps = {
   links: HeaderLink[];
-  loginHref?: string;
   listEventHref?: string;
 };
 
-export default function Header({ links, loginHref, listEventHref }: HeaderProps) {
+export default function Header({ links, listEventHref }: HeaderProps) {
   return (
     <header className={`${styles.header} ${headerFont.variable}`}>
       <Link className={styles.brand} href="/" aria-label="KOMA home">
@@ -39,13 +38,8 @@ export default function Header({ links, loginHref, listEventHref }: HeaderProps)
             {link.label}
           </Link>
         ))}
-        <HeaderAccount loginHref={loginHref} listEventHref={listEventHref} />
+        <HeaderAccount listEventHref={listEventHref} />
         <LoginModal />
-        {listEventHref && (
-          <Link className={styles.actionLink} href={listEventHref}>
-            List an event <span aria-hidden="true">→</span>
-          </Link>
-        )}
       </nav>
     </header>
   );
